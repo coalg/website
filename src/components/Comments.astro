@@ -1,0 +1,103 @@
+---
+import { GISCUS } from '../config';
+
+const configured =
+  GISCUS.enabled &&
+  Boolean(GISCUS.repo && GISCUS.repoId && GISCUS.categoryId);
+---
+
+{configured && (
+  <section
+    class="comments-section"
+    aria-labelledby="comments-heading"
+    data-pagefind-ignore="all"
+  >
+    <h2 id="comments-heading" class="comments-heading">コメント</h2>
+    <p class="comments-note">
+      コメントと返信は GitHub Discussions（giscus）を利用しています。投稿には GitHub アカウントが必要です。
+    </p>
+    <div
+      id="giscus-container"
+      data-repo={GISCUS.repo}
+      data-repo-id={GISCUS.repoId}
+      data-category={GISCUS.category}
+      data-category-id={GISCUS.categoryId}
+      data-mapping={GISCUS.mapping}
+      data-strict={GISCUS.strict}
+      data-reactions-enabled={GISCUS.reactionsEnabled}
+      data-emit-metadata={GISCUS.emitMetadata}
+      data-input-position={GISCUS.inputPosition}
+      data-theme={GISCUS.theme}
+      data-lang={GISCUS.lang}
+    >
+      <p id="giscus-status" class="comments-note">
+        近くまでスクロールするとコメント欄を読み込みます。
+      </p>
+    </div>
+    <noscript>
+      <p class="notice-box">コメント欄の表示には JavaScript が必要です。</p>
+    </noscript>
+  </section>
+)}
+
+{configured && (
+  <script>
+    const container = document.getElementById('giscus-container');
+    if (container) {
+      let loaded = false;
+
+      const showFallback = () => {
+        const status = document.getElementById('giscus-status');
+        if (status) {
+          status.textContent =
+            'コメント欄を読み込めませんでした。本文の閲覧には影響ありません。';
+        }
+      };
+
+      const loadGiscus = () => {
+        if (loaded) return;
+        loaded = true;
+
+        const script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.setAttribute('data-repo', container.dataset.repo ?? '');
+        script.setAttribute('data-repo-id', container.dataset.repoId ?? '');
+        script.setAttribute('data-category', container.dataset.category ?? '');
+        script.setAttribute('data-category-id', container.dataset.categoryId ?? '');
+        script.setAttribute('data-mapping', container.dataset.mapping ?? 'pathname');
+        script.setAttribute('data-strict', container.dataset.strict ?? '0');
+        script.setAttribute('data-reactions-enabled', container.dataset.reactionsEnabled ?? '1');
+        script.setAttribute('data-emit-metadata', container.dataset.emitMetadata ?? '0');
+        script.setAttribute('data-input-position', container.dataset.inputPosition ?? 'bottom');
+        script.setAttribute('data-theme', container.dataset.theme ?? 'light');
+        script.setAttribute('data-lang', container.dataset.lang ?? 'ja');
+        script.setAttribute('data-loading', 'lazy');
+
+        script.addEventListener('load', () => {
+          const status = document.getElementById('giscus-status');
+          if (status) status.remove();
+        });
+        script.addEventListener('error', showFallback);
+
+        container.appendChild(script);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              loadGiscus();
+            }
+          },
+          { rootMargin: '300px 0px' }
+        );
+        observer.observe(container);
+      } else {
+        loadGiscus();
+      }
+    }
+  </script>
+)}

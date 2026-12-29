@@ -1,0 +1,50 @@
+---
+import { SITE } from '../config';
+
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: '記事', active: pathname === '/' || pathname.startsWith('/posts/') },
+  { href: '/series/', label: 'シリーズ', active: pathname.startsWith('/series/') },
+  { href: '/til/', label: 'TIL', active: pathname.startsWith('/til/') },
+  { href: '/about/', label: 'About', active: pathname.startsWith('/about/') },
+];
+---
+
+<a class="skip-link" href="#main-content">本文へスキップ</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="/">{SITE.title}</a>
+    <nav class="site-nav" aria-label="主要ナビゲーション">
+      {navItems.map((item) => (
+        <a href={item.href} aria-current={item.active ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <button
+        type="button"
+        id="search-open-btn"
+        class="search-trigger"
+        aria-label="記事を検索"
+        aria-haspopup="dialog"
+        aria-controls="search-modal"
+        title="記事を検索 (Ctrl+K)"
+      >
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

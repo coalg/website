@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { SITE } from '../../config';
+import { extractExcerpt } from '../../lib/posts';
+import { getPublishedTils, type TilEntry } from '../../lib/til';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedTils();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: TilEntry;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const metaDescription = entry.data.description ?? (extractExcerpt(entry.body) || SITE.description);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  metaDescription={metaDescription}
+  headings={headings}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  tags={entry.data.tags}
+  draft={entry.data.draft}
+  ogImage={entry.data.ogImage?.src}
+  backHref="/til/"
+  backLabel="← TIL一覧へ戻る"
+>
+  <Content />
+</ArticleLayout>

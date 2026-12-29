@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getAllTags, type TagInfo } from '../../data/tags';
+import { getPostsByTag, type ArchiveItem } from '../../lib/posts';
+import { getTilsByTag, getTilUrl } from '../../lib/til';
+
+export async function getStaticPaths() {
+  return getAllTags().map((tag) => ({
+    params: { tag: tag.id },
+    props: { tag },
+  }));
+}
+
+interface Props {
+  tag: TagInfo;
+}
+
+const { tag } = Astro.props;
+const [posts, tils] = await Promise.all([
+  getPostsByTag(tag.id),
+  getTilsByTag(tag.id),
+]);
+
+const items: ArchiveItem[] = [
+  ...posts.map((post) => ({
+    href: `/posts/${post.id}/`,
+    title: post.data.title,
+    publishedAt: post.data.publishedAt,
+    draft: post.data.draft,
+  })),
+  ...tils.map((til) => ({
+    href: getTilUrl(til),
+    title: til.data.title,
+    publishedAt: til.data.publishedAt,
+    draft: til.data.draft,
+  })),
+].sort((a, b) => {
+  const timeDiff = b.publishedAt.getTime() - a.publishedAt.getTime();
+  if (timeDiff !== 0) return timeDiff;
+  return a.href.localeCompare(b.href, 'en');
+});
+---
+
+<BaseLayout title={tag.label} description={tag.description}>
+  <div class="page-column">
+    <header class="page-header page-header-simple">
+      <h1 class="page-title">{tag.label}</h1>
+    </header>
+    <PostList items={items} />
+    <p class="back-link">
+      <a href="/">← 記事一覧へ戻る</a>
+    </p>
+  </div>
+</BaseLayout>

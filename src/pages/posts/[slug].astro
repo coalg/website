@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { SITE } from '../../config';
+import { extractExcerpt, getPublishedPosts, type PostEntry } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const metaDescription = post.data.description ?? (extractExcerpt(post.body) || SITE.description);
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  metaDescription={metaDescription}
+  headings={headings}
+  publishedAt={post.data.publishedAt}
+  updatedAt={post.data.updatedAt}
+  tags={post.data.tags}
+  draft={post.data.draft}
+  ogImage={post.data.ogImage?.src}
+>
+  <Content />
+</ArticleLayout>

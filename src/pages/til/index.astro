@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import type { ArchiveItem } from '../../lib/posts';
+import { getPublishedTils, getTilUrl } from '../../lib/til';
+
+const entries = await getPublishedTils();
+const items: ArchiveItem[] = entries.map((entry) => ({
+  href: getTilUrl(entry),
+  title: entry.data.title,
+  publishedAt: entry.data.publishedAt,
+  draft: entry.data.draft,
+}));
+---
+
+<BaseLayout title="TIL" description="Today I Learned・日々の短い学習メモ。">
+  <div class="page-column">
+    <header class="page-header page-header-simple">
+      <h1 class="page-title">TIL</h1>
+    </header>
+    <PostList items={items} emptyMessage="TIL はまだありません。" />
+  </div>
+</BaseLayout>

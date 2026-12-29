@@ -1,0 +1,41 @@
+---
+import {
+  formatDate,
+  formatIsoDate,
+  groupItemsByYear,
+  type ArchiveItem,
+} from '../lib/posts';
+
+interface Props {
+  items: ArchiveItem[];
+  emptyMessage?: string;
+}
+
+const { items, emptyMessage = '該当する記事はまだありません。' } = Astro.props;
+const yearGroups = groupItemsByYear(items);
+---
+
+{yearGroups.length === 0 ? (
+  <p class="notice-box">{emptyMessage}</p>
+) : (
+  <div class="post-archive">
+    {yearGroups.map((group) => (
+      <section class="post-year-section" aria-labelledby={`year-${group.year}`}>
+        <h2 id={`year-${group.year}`} class="post-year-heading">{group.year}</h2>
+        <ul class="post-list">
+          {group.items.map((item) => (
+            <li class="post-list-item">
+              <a class="post-list-link" href={item.href}>
+                {item.title}
+                {item.draft && <span class="draft-badge">下書き</span>}
+              </a>
+              <time class="post-list-date" datetime={formatIsoDate(item.publishedAt)}>
+                {formatDate(item.publishedAt)}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+)}

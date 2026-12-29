@@ -1,295 +1,69 @@
-# 🚀 AstroWind
+# 学術ノート（Astro 静的ブログ）
 
-<img src="https://raw.githubusercontent.com/onwidget/.github/main/resources/astrowind/lighthouse-score.png" align="right"
-     alt="AstroWind Lighthouse Score" width="100" height="358">
+LaTeX の論文のように端正な組版を目指した、Astro 製の学術記事向け静的サイトです。仕様の詳細は [requirements.md](./requirements.md) を参照してください。
 
-🌟 _Most *starred* & *forked* Astro theme in 2022 & 2023_. 🌟
+## 主な機能
 
-**AstroWind** is a free and open-source template to make your website using **[Astro 4.0](https://astro.build/) + [Tailwind CSS](https://tailwindcss.com/)**. Ready to start a new project and designed taking into account web best practices.
+- **組版**: 欧文 Libertinus 系（Fontsource でセルフホスト）＋和文 Noto 系（Google Fonts 動的サブセット）。ほぼ白の背景（`#fefefe`）、中央寄せ本文幅 `45rem`、行間 `1.82`。コード・表・ディスプレイ数式は左右にはみ出して広く表示（さらに広い場合は要素内スクロール）。
+- **傍注 / 脚注**: GFM の `[^1]` は広い画面（`80rem` / `1280px` 以上）で右余白の傍注（`1, 2, ...`）、狭い画面で末尾に表示。`[^fn-1]`（`fn-` / `foot-` 始まり）は画面幅にかかわらず常に記事末尾の「脚注」（`†1, †2, ...`）に表示（いずれも JS 不要）。
+- **数式 & コード & 図表**: KaTeX によるビルド時静的変換、Expressive Code（pygmentize 風のシンプル枠・行番号・diff ハイライト・ファイル名・コピーボタン、JS 無効時はコピーボタン非表示）、Mermaid 記法の遅延レンダリング、TikZ 記法（`node-tikzjax` によるビルド時 SVG 変換＋キャッシュ）。
+- **目次（TOC）**: 広い画面では記事左余白に追従表示、狭い画面では折りたたみ表示（`<details>`、JS 不要）。
+- **厳格なバリデーション & タグ一元管理**: `src/content.config.ts` の Zod スキーマと `src/data/tags.ts` のタグ定義により、不備があればビルドを失敗させる（`description` は任意で、省略時は本文から自動抜粋）。
+- **記事一覧・タグページ**: `/` と `/tags/<tag>/` はタイトルと公開日のみを年ごとのセクション（薄い区切り線）でシンプルに表示（タグ一覧ページは設けていません）。
+- **シリーズ**: `src/data/series.ts` と `src/content/series/<seriesId>/` で連載・翻訳シリーズを管理し、ヘッダの「シリーズ」（`/series/`）から目次（`/series/<seriesId>/`）および前後ナビ付き各話（`/series/<seriesId>/<slug>/`）へ移動できます。
+- **検索**: ヘッダの虫眼鏡アイコン（または `Ctrl/Cmd + K`）から開く本文幅モーダルで、Pagefind によるサーバーレス静的検索（専用ページなし）。`Enter` で入力欄から結果へ移動し、`↑`/`↓` や `j`/`k` で選択できます。下書き・KaTeX 重複 HTML・傍注クローンは除外。
+- **コメント**: giscus（`src/config.ts` で有効化、`IntersectionObserver` による遅延読み込み）。
+- **埋め込み**: 単独行の YouTube URL を軽量ファサード化、その他の単独行 URL をビルド時リンクカード化（失敗時は通常リンクにフォールバック）。
+- **配信物**: Atom 1.0 フィード（`/atom.xml`）、サイトマップ、OGP、404 ページ、About ページ。
 
-- ✅ **Production-ready** scores in **PageSpeed Insights** reports.
-- ✅ Integration with **Tailwind CSS** supporting **Dark mode** and **_RTL_**.
-- ✅ **Fast and SEO friendly blog** with automatic **RSS feed**, **MDX** support, **Categories & Tags**, **Social Share**, ...
-- ✅ **Image Optimization** (using new **Astro Assets** and **Unpic** for Universal image CDN).
-- ✅ Generation of **project sitemap** based on your routes.
-- ✅ **Open Graph tags** for social media sharing.
-- ✅ **Analytics** built-in Google Analytics, and Splitbee integration.
+## コマンド
 
-<br>
-
-<img src="https://raw.githubusercontent.com/onwidget/.github/main/resources/astrowind/screenshot-astrowind-1.png" alt="AstroWind Theme Screenshot">
-
-[![onWidget](https://custom-icon-badges.demolab.com/badge/made%20by%20-onWidget-556bf2?style=flat-square&logo=onwidget&logoColor=white&labelColor=101827)](https://onwidget.com)
-[![License](https://img.shields.io/github/license/onwidget/astrowind?style=flat-square&color=dddddd&labelColor=000000)](https://github.com/onwidget/astrowind/blob/main/LICENSE.md)
-[![Maintained](https://img.shields.io/badge/maintained%3F-yes-brightgreen.svg?style=flat-square)](https://github.com/onwidget)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat-square)](https://github.com/onwidget/astrowind#contributing)
-[![Known Vulnerabilities](https://snyk.io/test/github/onwidget/astrowind/badge.svg?style=flat-square)](https://snyk.io/test/github/onwidget/astrowind)
-[![Stars](https://img.shields.io/github/stars/onwidget/astrowind.svg?style=social&label=stars&maxAge=86400&color=ff69b4)](https://github.com/onwidget/astrowind)
-[![Forks](https://img.shields.io/github/forks/onwidget/astrowind.svg?style=social&label=forks&maxAge=86400&color=ff69b4)](https://github.com/onwidget/astrowind)
-
-<br>
-
-<details open>
-<summary>Table of Contents</summary>
-
-- [Demo](#demo)
-- [Upcoming: AstroWind 2.0 – We Need Your Vision!](#-upcoming-astrowind-20--we-need-your-vision)
-- [Getting started](#getting-started)
-  - [Project structure](#project-structure)
-  - [Commands](#commands)
-  - [Configuration](#configuration)
-  - [Deploy](#deploy)
-- [Frequently Asked Questions](#frequently-asked-questions)
-- [Related Projects](#related-projects)
-- [Contributing](#contributing)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
-
-</details>
-
-<br>
-
-## Demo
-
-📌 [https://astrowind.vercel.app/](https://astrowind.vercel.app/)
-
-<br>
-
-## 🔔 Upcoming: AstroWind 2.0 – We Need Your Vision!
-
-We're embarking on an exciting journey with **AstroWind 2.0**, and we want you to be a part of it! We're currently taking the first steps in developing this new version and your insights are invaluable. Join the discussion and share your feedback, ideas, and suggestions to help shape the future of **AstroWind**. Let's make **AstroWind 2.0** even better, together!
-
-[Share Your Feedback in Our Discussion!](https://github.com/onwidget/astrowind/discussions/392)
-
-<br>
-
-## Getting started
-
-**AstroWind** tries to give you quick access to creating a website using [Astro 4.0](https://astro.build/) + [Tailwind CSS](https://tailwindcss.com/). It's a free theme which focuses on simplicity, good practices and high performance.
-
-Very little vanilla javascript is used only to provide basic functionality so that each developer decides which framework (React, Vue, Svelte, Solid JS...) to use and how to approach their goals.
-
-In this version the template supports all the options in the `output` configuration, `static`, `hybrid` and `server`, but the blog only works with `prerender = true`. We are working on the next version and aim to make it fully compatible with SSR.
-
-### Project structure
-
-Inside **AstroWind** template, you'll see the following folders and files:
-
-```
-/
-├── public/
-│   ├── _headers
-│   └── robots.txt
-├── src/
-│   ├── assets/
-│   │   ├── favicons/
-│   │   ├── images/
-│   │   └── styles/
-│   │       └── tailwind.css
-│   ├── components/
-│   │   ├── blog/
-│   │   ├── common/
-│   │   ├── ui/
-│   │   ├── widgets/
-│   │   │   ├── Header.astro
-│   │   │   └── ...
-│   │   ├── CustomStyles.astro
-│   │   ├── Favicons.astro
-│   │   └── Logo.astro
-│   ├── content/
-│   │   ├── post/
-│   │   │   ├── post-slug-1.md
-│   │   │   ├── post-slug-2.mdx
-│   │   │   └── ...
-│   │   └-- config.ts
-│   ├── layouts/
-│   │   ├── Layout.astro
-│   │   ├── MarkdownLayout.astro
-│   │   └── PageLayout.astro
-│   ├── pages/
-│   │   ├── [...blog]/
-│   │   │   ├── [category]/
-│   │   │   ├── [tag]/
-│   │   │   ├── [...page].astro
-│   │   │   └── index.astro
-│   │   ├── index.astro
-│   │   ├── 404.astro
-│   │   ├-- rss.xml.ts
-│   │   └── ...
-│   ├── utils/
-│   ├── config.yaml
-│   └── navigation.js
-├── package.json
-├── astro.config.mjs
-└── ...
+```bash
+npm install      # 依存関係のインストール
+npm run dev      # ローカル開発サーバー（下書きも表示）
+npm run check    # astro check による型・構文チェック
+npm run build    # astro build && pagefind --site dist
+npm run preview  # dist/ のローカル確認（検索の動作確認に利用）
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 設定のカスタマイズ
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **サイト名・著者名・URL・ライセンス・giscus**: `src/config.ts`
+- **利用可能なタグ一覧**: `src/data/tags.ts`
+- **既定の OGP 画像**: `public/og-default.png`
 
-Any static assets, like images, can be placed in the `public/` directory if they do not require any transformation or in the `assets/` directory if they are imported directly.
+## 記事の書き方
 
-[![Edit AstroWind on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://githubbox.com/onwidget/astrowind/tree/main) [![Open in Gitpod](https://svgshare.com/i/xdi.svg)](https://gitpod.io/?on=gitpod#https://github.com/onwidget/astrowind) [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/onwidget/astrowind)
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file `README.md`. Update `src/config.yaml` and contents. Have fun!
-
-<br>
-
-### Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command               | Action                                             |
-| :-------------------- | :------------------------------------------------- |
-| `npm install`         | Installs dependencies                              |
-| `npm run dev`         | Starts local dev server at `localhost:3000`        |
-| `npm run build`       | Build your production site to `./dist/`            |
-| `npm run preview`     | Preview your build locally, before deploying       |
-| `npm run format`      | Format codes with Prettier                         |
-| `npm run lint:eslint` | Run Eslint                                         |
-| `npm run astro ...`   | Run CLI commands like `astro add`, `astro preview` |
-
-<br>
-
-### Configuration
-
-Basic configuration file: `./src/config.yaml`
+`src/content/posts/<slug>/index.md`（または `.mdx`）を作成します。
 
 ```yaml
-site:
-  name: 'Example'
-  site: 'https://example.com'
-  base: '/' # Change this if you need to deploy to Github Pages, for example
-  trailingSlash: false # Generate permalinks with or without "/" at the end
-
-  googleSiteVerificationId: false # Or some value,
-
-# Default SEO metadata
-metadata:
-  title:
-    default: 'Example'
-    template: '%s — Example'
-  description: 'This is the default meta description of Example website'
-  robots:
-    index: true
-    follow: true
-  openGraph:
-    site_name: 'Example'
-    images:
-      - url: '~/assets/images/default.png'
-        width: 1200
-        height: 628
-    type: website
-  twitter:
-    handle: '@twitter_user'
-    site: '@twitter_user'
-    cardType: summary_large_image
-
-i18n:
-  language: en
-  textDirection: ltr
-
-apps:
-  blog:
-    isEnabled: true # If the blog will be enabled
-    postsPerPage: 6 # Number of posts per page
-
-    post:
-      isEnabled: true
-      permalink: '/blog/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
-      robots:
-        index: true
-
-    list:
-      isEnabled: true
-      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
-      robots:
-        index: true
-
-    category:
-      isEnabled: true
-      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
-      robots:
-        index: true
-
-    tag:
-      isEnabled: true
-      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
-      robots:
-        index: false
-
-    isRelatedPostsEnabled: true # If a widget with related posts is to be displayed below each post
-    relatedPostsCount: 4 # Number of related posts to display
-
-analytics:
-  vendors:
-    googleAnalytics:
-      id: null # or "G-XXXXXXXXXX"
-
-ui:
-  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+---
+title: 記事タイトル
+publishedAt: 2026-12-30
+updatedAt: 2026-12-31 # 任意（publishedAt 以降）
+tags:
+  - typography
+draft: false          # 省略時は false
+# description: 概要   # 任意（省略時は本文冒頭から自動抜粋）
+# ogImage: ./og.png   # 任意（記事個別の OGP 画像）
+---
 ```
 
-<br>
+- **傍注**: `[^1]` と `[^1]: 注釈内容`（広い画面では右余白、狭い画面では末尾。数式 `$...$` も可）
+- **脚注（常に末尾）**: `[^fn-1]` と `[^fn-1]: 脚注内容`（`fn-` または `foot-` 始まり。`†1, †2, ...` として常に記事末尾に表示）
+- **画像とキャプション**: `![代替テキスト](./figure.png "キャプション")`
+- **コードのファイル名**: `` ```python title="example.py" ``
+- **行番号のオン／オフ**: 既定で表示（消したい場合は `showLineNumbers=false` を指定）
+- **diff ハイライト**: `` ```diff lang="python" ``（行頭の `+` / `-`）または `ins={2}` / `del={3}`
+- **Mermaid 図**: `` ```mermaid `` で記述（図のある記事のみ遅延読み込み）
+- **TikZ 図**: `` ```tikz `` で記述（`\begin{tikzpicture}...\end{tikzpicture}` のみでも可。ビルド時に SVG 変換＋`.cache/tikz.json` にキャッシュ）
+- **YouTube 軽量埋め込み**: 単独の行に YouTube の URL を書く
+- **リンクカード**: 単独の行に HTTP(S) の URL を書く
 
-#### Customize Design
+## Cloudflare Pages へのデプロイ
 
-To customize Font families, Colors or more Elements refer to the following files:
+Git リポジトリと Cloudflare Pages を連携し、以下を設定します。
 
-- `src/components/CustomStyles.astro`
-- `src/assets/styles/tailwind.css`
-
-### Deploy
-
-#### Deploy to production (manual)
-
-You can create an optimized production build with:
-
-```shell
-npm run build
-```
-
-Now, your website is ready to be deployed. All generated files are located at
-`dist` folder, which you can deploy the folder to any hosting service you
-prefer.
-
-#### Deploy to Netlify
-
-Clone this repository on your own GitHub account and deploy it to Netlify:
-
-[![Netlify Deploy button](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/onwidget/astrowind)
-
-#### Deploy to Vercel
-
-Clone this repository on your own GitHub account and deploy to Vercel:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fonwidget%2Fastrowind)
-
-<br>
-
-## Frequently Asked Questions
-
-- Why?
--
--
-
-<br>
-
-## Related projects
-
-- [TailNext](https://tailnext.vercel.app/) - Free template using Next.js 14 and Tailwind CSS with the new App Router.
-- [Qwind](https://qwind.pages.dev/) - Free template to make your website using Qwik + Tailwind CSS.
-
-## Contributing
-
-If you have any ideas, suggestions or find any bugs, feel free to open a discussion, an issue or create a pull request.
-That would be very useful for all of us and we would be happy to listen and take action.
-
-## Acknowledgements
-
-Initially created by [onWidget](https://onwidget.com) and maintained by a community of [contributors](https://github.com/onwidget/astrowind/graphs/contributors).
-
-## License
-
-**AstroWind** is licensed under the MIT license — see the [LICENSE](./LICENSE.md) file for details.
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
+- **Node.js version**: `22`（`.node-version` に指定済み）

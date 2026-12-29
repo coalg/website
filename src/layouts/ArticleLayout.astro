@@ -1,0 +1,144 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Comments from '../components/Comments.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { getTag, type TagId } from '../data/tags';
+import type { SeriesId } from '../data/series';
+import { formatDate, formatIsoDate } from '../lib/posts';
+
+interface SeriesNavInfo {
+  seriesId: SeriesId;
+  seriesTitle: string;
+  order: number;
+  total: number;
+  prev?: { order: number; title: string; href: string };
+  next?: { order: number; title: string; href: string };
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  metaDescription?: string;
+  headings?: MarkdownHeading[];
+  publishedAt: Date;
+  updatedAt?: Date;
+  tags?: TagId[];
+  draft?: boolean;
+  ogImage?: string;
+  seriesNav?: SeriesNavInfo;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title,
+  description,
+  metaDescription,
+  headings = [],
+  publishedAt,
+  updatedAt,
+  tags = [],
+  draft = false,
+  ogImage,
+  seriesNav,
+  backHref = '/',
+  backLabel = '← 記事一覧へ戻る',
+} = Astro.props;
+
+const EXCLUDED_SLUGS = new Set([
+  'footnote-label',
+  'sidenotes-fallback-label',
+  'explicit-footnotes-label',
+]);
+const EXCLUDED_TEXTS = new Set(['Footnotes', '脚注', '注釈（傍注）']);
+const tocHeadings = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ ...h, text: h.text.replace(/#$/, '').trim() }))
+  .filter(
+    (h) =>
+      h.text.length > 0 &&
+      !EXCLUDED_SLUGS.has(h.slug) &&
+      !EXCLUDED_TEXTS.has(h.text)
+  );
+const hasToc =
+  tocHeadings.length > 0 &&
+  !(tocHeadings.length === 1 && tocHeadings[0].text === '参考文献');
+---
+
+<BaseLayout
+  title={seriesNav ? `${title} | ${seriesNav.seriesTitle}` : title}
+  description={metaDescription ?? description}
+  ogType="article"
+  ogImage={ogImage}
+  publishedTime={formatIsoDate(publishedAt)}
+  modifiedTime={updatedAt ? formatIsoDate(updatedAt) : undefined}
+>
+  <article class:list={['article-stage', { 'has-toc': hasToc }]} data-pagefind-body>
+    <header class="article-header">
+      {seriesNav && (
+        <p class="article-series-kicker" data-pagefind-ignore="all">
+          <a href={`/series/${seriesNav.seriesId}/`}>{seriesNav.seriesTitle}</a>
+          <span> · 第 {seriesNav.order} 回 / 全 {seriesNav.total} 回</span>
+        </p>
+      )}
+      <h1 class="article-title" data-pagefind-meta="title">{title}</h1>
+      {description && <p class="article-description">{description}</p>}
+      <div class="article-meta" data-pagefind-ignore="all">
+        <span>
+          公開: <time datetime={formatIsoDate(publishedAt)}>{formatDate(publishedAt)}</time>
+        </span>
+        {updatedAt && (
+          <span>
+            更新: <time datetime={formatIsoDate(updatedAt)}>{formatDate(updatedAt)}</time>
+          </span>
+        )}
+        {draft && <span class="draft-badge">下書き（ローカル表示のみ）</span>}
+        {tags.length > 0 && (
+          <span class="article-tags" aria-label="タグ">
+            {tags.map((tagId) => {
+              const tag = getTag(tagId);
+              return (
+                <a class="tag-link" href={`/tags/${tag.id}/`}>
+                  <span class="tag-hash" aria-hidden="true">#</span>{tag.label}
+                </a>
+              );
+            })}
+          </span>
+        )}
+      </div>
+    </header>
+
+    <TableOfContents headings={headings} />
+
+    <div class="article-prose">
+      <slot />
+    </div>
+
+    {seriesNav ? (
+      <nav class="article-footer episode-pager" aria-label="エピソード移動" data-pagefind-ignore="all">
+        <div class="episode-pager-prev">
+          {seriesNav.prev && (
+            <a href={seriesNav.prev.href}>← #{seriesNav.prev.order} {seriesNav.prev.title}</a>
+          )}
+        </div>
+        <a class="episode-pager-index" href={`/series/${seriesNav.seriesId}/`}>目次</a>
+        <div class="episode-pager-next">
+          {seriesNav.next && (
+            <a href={seriesNav.next.href}>#{seriesNav.next.order} {seriesNav.next.title} →</a>
+          )}
+        </div>
+      </nav>
+    ) : (
+      <footer class="article-footer" data-pagefind-ignore="all">
+        <a href={backHref}>{backLabel}</a>
+      </footer>
+    )}
+
+    <Comments />
+  </article>
+
+  <script>
+    import '../scripts/youtube-facade';
+  </script>
+</BaseLayout>

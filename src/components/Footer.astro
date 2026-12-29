@@ -1,0 +1,24 @@
+---
+import { SITE } from '../config';
+
+const currentYear = new Date().getFullYear();
+const yearLabel =
+  currentYear > SITE.copyrightStartYear
+    ? `${SITE.copyrightStartYear}–${currentYear}`
+    : String(SITE.copyrightStartYear);
+---
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>
+      &copy; {yearLabel} {SITE.author.name} ·{' '}
+      <a href={SITE.licenseUrl} rel="license noopener noreferrer">
+        {SITE.license}
+      </a>
+    </p>
+    <div class="site-footer-links">
+      <a href="/atom.xml">Atom フィード</a>
+      <a href="/about/">About</a>
+    </div>
+  </div>
+</footer>

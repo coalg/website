@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getAllSeries, type SeriesInfo } from '../../../data/series';
+import { formatDate, formatIsoDate } from '../../../lib/posts';
+import { getEpisodeUrl, getPublishedSeriesEpisodes } from '../../../lib/series';
+
+export async function getStaticPaths() {
+  return getAllSeries().map((series) => ({
+    params: { series: series.id },
+    props: { series },
+  }));
+}
+
+interface Props {
+  series: SeriesInfo;
+}
+
+const { series } = Astro.props;
+const episodes = await getPublishedSeriesEpisodes(series.id);
+---
+
+<BaseLayout title={series.title} description={series.description}>
+  <div class="page-column">
+    <header class="page-header page-header-simple">
+      <h1 class="page-title">{series.title}</h1>
+      <blockquote class="series-epigraph">{series.description}</blockquote>
+      {series.sourceUrl && (
+        <p class="series-meta">
+          全 {episodes.length} 回 ·{' '}
+        </p>
+      )}
+    </header>
+
+    {episodes.length === 0 ? (
+      <p class="notice-box">公開されているエピソードはまだありません。</p>
+    ) : (
+      <ol class="episode-list">
+        {episodes.map((ep) => (
+          <li class="episode-item">
+            <span class="episode-number">#{ep.data.order}</span>
+            <a class="post-list-link" href={getEpisodeUrl(ep)}>
+              {ep.data.title}
+              {ep.data.draft && <span class="draft-badge">下書き</span>}
+            </a>
+            <time class="post-list-date" datetime={formatIsoDate(ep.data.publishedAt)}>
+              {formatDate(ep.data.publishedAt)}
+            </time>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    <p class="back-link">
+      <a href="/series/">← シリーズ一覧へ戻る</a>
+    </p>
+  </div>
+</BaseLayout>

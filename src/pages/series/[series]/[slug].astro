@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import { getSeries } from '../../../data/series';
+import { extractExcerpt } from '../../../lib/posts';
+import {
+  getEpisodeSlug,
+  getEpisodeUrl,
+  getPublishedSeriesEpisodes,
+  type SeriesEpisodeEntry,
+} from '../../../lib/series';
+
+export async function getStaticPaths() {
+  const allEpisodes = await getPublishedSeriesEpisodes();
+  const bySeries = new Map<string, SeriesEpisodeEntry[]>();
+
+  for (const ep of allEpisodes) {
+    const list = bySeries.get(ep.data.series);
+    if (list) list.push(ep);
+    else bySeries.set(ep.data.series, [ep]);
+  }
+
+  const paths = [];
+  for (const [, list] of bySeries) {
+    for (let i = 0; i < list.length; i += 1) {
+      const episode = list[i];
+      const prev = i > 0 ? list[i - 1] : undefined;
+      const next = i < list.length - 1 ? list[i + 1] : undefined;
+      paths.push({
+        params: {
+          series: episode.data.series,
+          slug: getEpisodeSlug(episode),
+        },
+        props: {
+          episode,
+          total: list.length,
+          prev: prev
+            ? { order: prev.data.order, title: prev.data.title, href: getEpisodeUrl(prev) }
+            : undefined,
+          next: next
+            ? { order: next.data.order, title: next.data.title, href: getEpisodeUrl(next) }
+            : undefined,
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  episode: SeriesEpisodeEntry;
+  total: number;
+  prev?: { order: number; title: string; href: string };
+  next?: { order: number; title: string; href: string };
+}
+
+const { episode, total, prev, next } = Astro.props;
+const { Content, headings } = await render(episode);
+const seriesInfo = getSeries(episode.data.series);
+const metaDescription =
+  episode.data.description ?? (extractExcerpt(episode.body) || seriesInfo.description);
+---
+
+<ArticleLayout
+  title={episode.data.title}
+  description={episode.data.description}
+  metaDescription={metaDescription}
+  headings={headings}
+  publishedAt={episode.data.publishedAt}
+  updatedAt={episode.data.updatedAt}
+  draft={episode.data.draft}
+  seriesNav={{
+    seriesId: seriesInfo.id,
+    seriesTitle: seriesInfo.title,
+    order: episode.data.order,
+    total,
+    prev,
+    next,
+  }}
+>
+  <Content />
+</ArticleLayout>

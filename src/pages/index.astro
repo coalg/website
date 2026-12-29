@@ -1,62 +1,21 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE } from '../config';
+import { getPublishedPosts, type ArchiveItem } from '../lib/posts';
 
-import Features2 from '~/components/widgets/Features2.astro';
-
-// const meta = {
-//   title: ,
-//   description: SITE.description,
-//   dontUseTitleTemplate: true,
-// };
+const posts = await getPublishedPosts();
+const items: ArchiveItem[] = posts.map((post) => ({
+  href: `/posts/${post.id}/`,
+  title: post.data.title,
+  publishedAt: post.data.publishedAt,
+  draft: post.data.draft,
+}));
 ---
 
-<Layout>
-  <Features2
-    title="Table of Contents"
-    highlight=""
-    items={[
-      {
-        title: 'ソフトウェアエンジニアリング',
-        description:
-          'ソフトウェア・計算機にまつわるスクラップ集',
-        icon: 'carbon:function-math',
-        url: 'compsci',
-      },
-      {
-        title: 'プログラミング',
-        description:
-          '作ってみた、やってみた、解いてみた、マイナー言語を覚えてみた系を中心とした話題',
-        icon: 'vscode-icons:file-type-zig',
-        url: '/category/programming'
-      },
-      {
-        title: 'Readings',
-        description:
-          '主に本やニュースの話題など。または勉強記録',
-        icon: 'mdi:book',
-        url: '/category/reading'
-      },
-      {
-        title: 'GitHub',
-        description:
-          '翻訳や小さいツール・ライブラリを投下する予定',
-        icon: 'mdi:github',
-        url: 'https://github.com/coalg',
-      },
-      {
-        title: 'Zenn',
-        description:
-          '周知すべき話題があるときはここに記事を書く予定',
-        icon: 'simple-icons:zenn',
-        url: 'https://zenn.dev/coalg',
-      },
-      {
-        title: 'Qiita',
-        description:
-          '過去記事はここにある（といっても1記事だけ…）',
-        icon: 'simple-icons:qiita',
-        url: 'https://qiita.com/coalg',
-      },
-    ]}
-  />
-</Layout>
+<BaseLayout description={SITE.description}>
+  <div class="page-column">
+    <h1 class="sr-only">{SITE.title} 記事一覧</h1>
+    <PostList items={items} />
+  </div>
+</BaseLayout>

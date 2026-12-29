@@ -1,0 +1,106 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+
+const EXCLUDED_SLUGS = new Set([
+  'footnote-label',
+  'sidenotes-fallback-label',
+  'explicit-footnotes-label',
+]);
+const EXCLUDED_TEXTS = new Set(['Footnotes', '脚注', '注釈（傍注）']);
+
+const rawItems = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({
+    depth: h.depth,
+    slug: h.slug,
+    text: h.text.replace(/#$/, '').trim(),
+  }))
+  .filter(
+    (h) =>
+      h.text.length > 0 &&
+      !EXCLUDED_SLUGS.has(h.slug) &&
+      !EXCLUDED_TEXTS.has(h.text)
+  );
+
+// 見出しが「参考文献」1件のみの場合は目次を表示しない
+const items = rawItems.length === 1 && rawItems[0].text === '参考文献' ? [] : rawItems;
+---
+
+{items.length > 0 && (
+  <>
+    <aside class="article-toc-rail" aria-label="目次" data-pagefind-ignore="all">
+      <nav class="article-toc">
+        <p class="article-toc-title">目次</p>
+        <ol class="toc-list">
+          {items.map((item) => (
+            <li class={`toc-item toc-depth-${item.depth}`}>
+              <a class="toc-link" href={`#${item.slug}`} data-toc-slug={item.slug}>
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+
+    <details class="article-toc-mobile" data-pagefind-ignore="all">
+      <summary>目次</summary>
+      <nav aria-label="目次">
+        <ol class="toc-list">
+          {items.map((item) => (
+            <li class={`toc-item toc-depth-${item.depth}`}>
+              <a class="toc-link" href={`#${item.slug}`}>
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+
+    <script>
+      const tocLinks = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('.article-toc .toc-link[data-toc-slug]')
+      );
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const linkBySlug = new Map(tocLinks.map((a) => [a.dataset.tocSlug ?? '', a]));
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.dataset.tocSlug ?? ''))
+          .filter((el): el is HTMLElement => el !== null);
+
+        const setCurrent = (slug: string) => {
+          for (const link of tocLinks) {
+            const active = link.dataset.tocSlug === slug;
+            link.classList.toggle('is-active', active);
+            if (active) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          }
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              const id = visible[0].target.id;
+              if (linkBySlug.has(id)) setCurrent(id);
+            }
+          },
+          { rootMargin: '0px 0px -70% 0px', threshold: 0 }
+        );
+
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </>
+)}

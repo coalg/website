@@ -1,0 +1,91 @@
+---
+title: 線形代数と最小二乗法の基礎
+publishedAt: 2026-12-15
+tags:
+  - mathematics
+  - computing
+draft: true
+---
+
+過剰決定系 $A x \approx b$（ただし $A \in \mathbb{R}^{m \times n},\ m > n$）に対して、残差の二乗ノルムを最小にするベクトル $\hat{x}$ を求める問題を**線形最小二乗法**と呼ぶ[^1]。
+
+## 正規方程式の導出
+
+目的関数 $J(x) = \|Ax - b\|_2^2$ を展開し、$x$ で勾配をとると次の形になる。
+
+$$
+\begin{aligned}
+J(x) &= (Ax - b)^\top (Ax - b) \\
+     &= x^\top A^\top A x - 2 b^\top A x + b^\top b \\
+\nabla_x J(x) &= 2 A^\top A x - 2 A^\top b = 0
+\end{aligned}
+$$
+
+したがって、$A$ が列フルランクであれば $A^\top A$ は正定値対称行列となり、一意解が正規方程式から得られる。
+
+$$
+\hat{x} = (A^\top A)^{-1} A^\top b
+$$
+
+数値計算の実務では、条件数の悪化（$\kappa(A^\top A) = \kappa(A)^2$）を避けるため、正規方程式を直接解くのではなく QR 分解や特異値分解（SVD）を用いるのが定石である[^2]。
+
+## コード例
+
+以下は NumPy による最小二乗解の計算例である。ファイル名タブとコピーボタンが付与され、長い行はページ全体ではなくコードブロック内だけで横スクロールする。
+
+```python title="least_squares.py"
+import numpy as np
+
+def fit_linear_model(X: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """QR/SVD ベースの安定な線形最小二乗ソルバ（切片項を含む場合は X に 1 の列を追加する）。"""
+    coeffs, residuals, rank, singular_values = np.linalg.lstsq(X, y, rcond=None)
+    return coeffs
+
+if __name__ == "__main__":
+    A = np.array([[1.0, 1.0], [1.0, 2.0], [1.0, 3.0], [1.0, 4.0]])
+    b = np.array([2.1, 3.9, 6.2, 7.8])
+    print("estimated coefficients:", fit_linear_model(A, b))
+```
+
+TypeScript 側で残差ノルムを確認する補助関数の例も示す。
+
+```ts title="solver.ts"
+export function residualNorm(a: number[][], x: number[], b: number[]): number {
+  let sumSq = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    const predicted = a[i].reduce((acc, coeff, j) => acc + coeff * x[j], 0);
+    const diff = predicted - b[i];
+    sumSq += diff * diff;
+  }
+  return Math.sqrt(sumSq);
+}
+```
+
+diff 記法と行番号の組み合わせ例:
+
+```diff lang="python" title="solve_diff.py"
+  import numpy as np
+
+  def solve(A, b):
+-     return np.linalg.inv(A.T @ A) @ A.T @ b
++     return np.linalg.lstsq(A, b, rcond=None)[0]
+```
+
+## TikZ 図の例（直交射影のイメージ）
+
+```tikz
+\begin{tikzpicture}[scale=1.1]
+  \draw[->, gray] (-0.3,0) -- (3.8,0) node[right] {$\mathrm{Col}(A)$};
+  \draw[->, thick, violet] (0,0) -- (2.4,0) node[below] {$A\hat{x}$};
+  \draw[->, thick] (0,0) -- (2.4,1.8) node[above] {$b$};
+  \draw[dashed, thick, red!70!black] (2.4,0) -- (2.4,1.8) node[midway, right] {$b - A\hat{x}$};
+  \draw (2.2,0) -- (2.2,0.2) -- (2.4,0.2);
+\end{tikzpicture}
+```
+
+## 長いURLの折り返し確認
+
+参考文献や公式リファレンスの長い URL を本文中に置いても、ページ全体の横幅が崩れないことを確認するための例: https://example.org/documentation/numerical-linear-algebra/singular-value-decomposition/very-long-segment-without-spaces-or-natural-break-points-1234567890
+
+[^1]: 幾何学的には、$b$ を列空間 $\mathrm{Col}(A)$ へ直交射影する操作に等しい。
+[^2]: 条件数が大きい行列では、倍精度浮動小数点であっても正規方程式を経由した時点で有効桁数が大きく失われる。

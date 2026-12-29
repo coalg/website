@@ -1,0 +1,313 @@
+<dialog id="search-modal" class="search-modal" aria-labelledby="search-modal-title">
+  <h2 id="search-modal-title" class="sr-only">記事を検索</h2>
+  <div class="search-modal-bar">
+    <svg
+      class="search-modal-icon"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <line x1="20" y1="20" x2="16.2" y2="16.2" />
+    </svg>
+    <input
+      id="search-modal-input"
+      class="search-modal-input"
+      type="search"
+      placeholder="キーワードで記事を検索..."
+      autocomplete="off"
+      aria-label="検索キーワード"
+    />
+    <button
+      type="button"
+      id="search-close-btn"
+      class="search-modal-close"
+      aria-label="検索を閉じる"
+    >
+      ×
+    </button>
+  </div>
+  <div class="search-modal-body">
+    <p id="search-modal-status" class="search-status" aria-live="polite"></p>
+    <ul id="search-modal-results" class="search-results" aria-label="検索結果"></ul>
+  </div>
+</dialog>
+
+<script>
+  interface PagefindResultData {
+    url: string;
+    excerpt: string;
+    meta?: { title?: string };
+  }
+
+  interface PagefindSearchResponse {
+    results: Array<{ data: () => Promise<PagefindResultData> }>;
+  }
+
+  interface PagefindModule {
+    init?: () => Promise<void>;
+    search: (query: string) => Promise<PagefindSearchResponse>;
+  }
+
+  const dialog = document.getElementById('search-modal') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('search-open-btn');
+  const closeBtn = document.getElementById('search-close-btn');
+  const input = document.getElementById('search-modal-input') as HTMLInputElement | null;
+  const status = document.getElementById('search-modal-status');
+  const resultsList = document.getElementById('search-modal-results');
+
+  let pagefindPromise: Promise<PagefindModule> | null = null;
+  let searchSeq = 0;
+  let activeIndex = -1;
+  let lastSearchedQuery = '';
+
+  function getResultLinks(): HTMLAnchorElement[] {
+    if (!resultsList) return [];
+    return Array.from(resultsList.querySelectorAll<HTMLAnchorElement>('.search-result-link'));
+  }
+
+  function setActive(index: number, focusLink = false): void {
+    const links = getResultLinks();
+    activeIndex = index >= 0 && index < links.length ? index : -1;
+
+    links.forEach((link, i) => {
+      const selected = i === activeIndex;
+      link.classList.toggle('is-active', selected);
+      link.setAttribute('aria-selected', selected ? 'true' : 'false');
+    });
+
+    if (activeIndex >= 0) {
+      const target = links[activeIndex];
+      target.scrollIntoView({ block: 'nearest' });
+      if (focusLink) {
+        target.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  async function loadPagefind(): Promise<PagefindModule> {
+    if (!pagefindPromise) {
+      pagefindPromise = (async () => {
+        const path = '/pagefind/pagefind.js';
+        const mod = (await import(/* @vite-ignore */ path)) as PagefindModule;
+        if (typeof mod.init === 'function') {
+          await mod.init();
+        }
+        return mod;
+      })();
+    }
+    return pagefindPromise;
+  }
+
+  function escapeHtml(text: string): string {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function sanitizeExcerpt(rawHtml: string): string {
+    return rawHtml
+      .replace(/<(?!\/?mark\b)[^>]*>/gi, '')
+      .replace(/<mark[^>]*>/gi, '<mark>');
+  }
+
+  async function runSearch(query: string): Promise<void> {
+    if (!status || !resultsList) return;
+    const trimmed = query.trim();
+    const seq = ++searchSeq;
+    lastSearchedQuery = trimmed;
+
+    if (!trimmed) {
+      status.textContent = '';
+      resultsList.innerHTML = '';
+      activeIndex = -1;
+      return;
+    }
+
+    status.textContent = '検索しています…';
+
+    try {
+      const pf = await loadPagefind();
+      const search = await pf.search(trimmed);
+      if (seq !== searchSeq) return;
+
+      const items = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+      if (seq !== searchSeq) return;
+
+      activeIndex = -1;
+
+      if (items.length === 0) {
+        status.textContent = `「${trimmed}」に一致する記事は見つかりませんでした。`;
+        resultsList.innerHTML = '';
+        return;
+      }
+
+      status.textContent = `${search.results.length} 件見つかりました`;
+      resultsList.innerHTML = items
+        .map((item) => {
+          const title = escapeHtml(item.meta?.title || item.url);
+          const href = escapeHtml(item.url);
+          const excerpt = sanitizeExcerpt(item.excerpt || '');
+          return `<li class="search-result-item">
+            <a class="search-result-link" href="${href}" aria-selected="false">
+              <span class="search-result-title">${title}</span>
+              <span class="search-result-excerpt">${excerpt}</span>
+            </a>
+          </li>`;
+        })
+        .join('');
+    } catch {
+      if (seq !== searchSeq) return;
+      activeIndex = -1;
+      status.textContent =
+        '検索インデックスを読み込めませんでした（ローカル開発時は npm run build && npm run preview で確認できます）。';
+      resultsList.innerHTML = '';
+    }
+  }
+
+  function openModal(): void {
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    setActive(-1);
+    input?.focus();
+    input?.select();
+    void loadPagefind().catch(() => {
+      // 入力時に案内メッセージを表示する
+    });
+  }
+
+  function closeModal(): void {
+    if (!dialog || !dialog.open) return;
+    dialog.close();
+  }
+
+  if (dialog && input && resultsList) {
+    let timer: number | undefined;
+
+    openBtn?.addEventListener('click', openModal);
+    closeBtn?.addEventListener('click', closeModal);
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        closeModal();
+      }
+    });
+
+    resultsList.addEventListener('pointerenter', (event) => {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest<HTMLAnchorElement>('.search-result-link');
+      if (!link) return;
+      const idx = getResultLinks().indexOf(link);
+      if (idx >= 0) setActive(idx, false);
+    }, true);
+
+    input.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        void runSearch(input.value);
+      }, 180);
+    });
+
+    input.addEventListener('keydown', (event) => {
+      // 日本語入力の変換確定 Enter は無視する
+      if (event.isComposing) return;
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        window.clearTimeout(timer);
+        const query = input.value.trim();
+        const moveToResults = () => {
+          const links = getResultLinks();
+          if (links.length === 0) return;
+          input.blur();
+          setActive(activeIndex >= 0 ? activeIndex : 0, true);
+        };
+        if (query && query !== lastSearchedQuery) {
+          void runSearch(query).then(moveToResults);
+        } else {
+          moveToResults();
+        }
+        return;
+      }
+
+      if (event.key === 'ArrowDown') {
+        const links = getResultLinks();
+        if (links.length === 0) return;
+        event.preventDefault();
+        input.blur();
+        setActive(0, true);
+        return;
+      }
+
+      if (event.key === 'ArrowUp') {
+        const links = getResultLinks();
+        if (links.length === 0) return;
+        event.preventDefault();
+        input.blur();
+        setActive(links.length - 1, true);
+      }
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.isComposing) return;
+      if (document.activeElement === input) return;
+
+      const noMods = !event.ctrlKey && !event.metaKey && !event.altKey;
+      const links = getResultLinks();
+
+      if (event.key === '/' && noMods) {
+        event.preventDefault();
+        setActive(-1);
+        input.focus();
+        input.select();
+        return;
+      }
+
+      if (links.length === 0) return;
+
+      if (event.key === 'ArrowDown' || (event.key === 'j' && noMods)) {
+        event.preventDefault();
+        const next = activeIndex < 0 ? 0 : Math.min(activeIndex + 1, links.length - 1);
+        setActive(next, true);
+        return;
+      }
+
+      if (event.key === 'ArrowUp' || (event.key === 'k' && noMods)) {
+        event.preventDefault();
+        if (event.key === 'ArrowUp' && activeIndex <= 0) {
+          setActive(-1);
+          input.focus();
+          return;
+        }
+        const prev = activeIndex < 0 ? links.length - 1 : Math.max(activeIndex - 1, 0);
+        setActive(prev, true);
+        return;
+      }
+
+      if (event.key === 'Enter' && noMods && activeIndex >= 0) {
+        const target = links[activeIndex];
+        if (document.activeElement !== target) {
+          event.preventDefault();
+          target.click();
+        }
+      }
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (dialog.open) {
+          closeModal();
+        } else {
+          openModal();
+        }
+      }
+    });
+  }
+</script>

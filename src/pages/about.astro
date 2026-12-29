@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="About" description={`${SITE.title} と著者についての案内です。`}>
+  <div class="page-column about-content">
+    <header class="page-header">
+      <h1 class="page-title">About</h1>
+    </header>
+
+    <p>{SITE.description}</p>
+    <p>{SITE.author.bio}</p>
+
+    <h2>著者情報</h2>
+    <ul>
+      <li>名前: {SITE.author.name}</li>
+      <li>
+        ライセンス:{' '}
+        <a href={SITE.licenseUrl} rel="license noopener noreferrer">
+          {SITE.license}
+        </a>
+      </li>
+      {SITE.author.links.map((link) => (
+        <li>
+          <a href={link.url} class="external-link" rel="noopener noreferrer">
+            {link.label}
+            <span class="external-link-icon" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2>このサイトについて</h2>
+    <p>
+        頑張って書くぞい
+    </p>
+  </div>
+</BaseLayout>
