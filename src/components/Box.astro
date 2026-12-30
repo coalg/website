@@ -1,0 +1,27 @@
+---
+import { resolveBoxMeta, type BoxVariant } from '../lib/tcolorbox';
+
+interface Props {
+  title?: string;
+  variant?: BoxVariant;
+  id?: string;
+}
+
+const { title, variant = 'default', id } = Astro.props;
+const { theme, defaultTitle } = resolveBoxMeta(variant);
+const hasTitleSlot = Astro.slots.has('title');
+const suppressTitle = title === '' && !hasTitleSlot;
+const resolvedTitle = suppressTitle ? undefined : (title ?? defaultTitle);
+const hasTitle = hasTitleSlot || Boolean(resolvedTitle);
+---
+
+<aside id={id} class:list={['tcolorbox', `tcolorbox-${theme}`, { 'has-title': hasTitle }]}>
+  {hasTitle && (
+    <div class="tcolorbox-title">
+      {hasTitleSlot ? <slot name="title" /> : resolvedTitle}
+    </div>
+  )}
+  <div class="tcolorbox-body">
+    <slot />
+  </div>
+</aside>
