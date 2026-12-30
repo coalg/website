@@ -1,16 +1,17 @@
-# 学術ノート（Astro 静的ブログ）
+# Ladder of the Blog
 
-LaTeX の論文のように端正な組版を目指した、Astro 製の学術記事向け静的サイトです。仕様の詳細は [requirements.md](./requirements.md) を参照してください。
+Astro 製の静的ブログサイトです。
 
 ## 主な機能
 
 - **組版**: 欧文 Libertinus 系（Fontsource でセルフホスト）＋和文 Noto 系（Google Fonts 動的サブセット）。ほぼ白の背景（`#fefefe`）、中央寄せ本文幅 `45rem`、行間 `1.82`。コード・表・ディスプレイ数式は左右にはみ出して広く表示（さらに広い場合は要素内スクロール）。
 - **傍注 / 脚注**: GFM の `[^1]` は広い画面（`80rem` / `1280px` 以上）で右余白の傍注（`1, 2, ...`）、狭い画面で末尾に表示。`[^fn-1]`（`fn-` / `foot-` 始まり）は画面幅にかかわらず常に記事末尾の「脚注」（`†1, †2, ...`）に表示（いずれも JS 不要）。
-- **数式 & コード & 図表**: KaTeX によるビルド時静的変換、Expressive Code（pygmentize 風のシンプル枠・行番号・diff ハイライト・ファイル名・コピーボタン、JS 無効時はコピーボタン非表示）、Mermaid 記法の遅延レンダリング、TikZ 記法（`node-tikzjax` によるビルド時 SVG 変換＋キャッシュ）。
+- **数式 & コード & 図表**: KaTeX によるビルド時静的変換、Expressive Code（上下罫線のシンプル枠・行番号・diff ハイライト・ファイル名・コピーボタン、JS 無効時はコピーボタン非表示）、Mermaid 記法のビルド時静的 SVG 変換、TikZ 記法（`node-tikzjax` によるビルド時 SVG 変換＋キャッシュ）。
 - **目次（TOC）**: 広い画面では記事左余白に追従表示、狭い画面では折りたたみ表示（`<details>`、JS 不要）。
 - **厳格なバリデーション & タグ一元管理**: `src/content.config.ts` の Zod スキーマと `src/data/tags.ts` のタグ定義により、不備があればビルドを失敗させる（`description` は任意で、省略時は本文から自動抜粋）。
 - **記事一覧・タグページ**: `/` と `/tags/<tag>/` はタイトルと公開日のみを年ごとのセクション（薄い区切り線）でシンプルに表示（タグ一覧ページは設けていません）。
 - **シリーズ**: `src/data/series.ts` と `src/content/series/<seriesId>/` で連載・翻訳シリーズを管理し、ヘッダの「シリーズ」（`/series/`）から目次（`/series/<seriesId>/`）および前後ナビ付き各話（`/series/<seriesId>/<slug>/`）へ移動できます。
+- **TIL**: `src/content/til/` で短いメモを管理し、ヘッダの「TIL」（`/til/`）から一覧・個別記事を表示できます。
 - **検索**: ヘッダの虫眼鏡アイコン（または `Ctrl/Cmd + K`）から開く本文幅モーダルで、Pagefind によるサーバーレス静的検索（専用ページなし）。`Enter` で入力欄から結果へ移動し、`↑`/`↓` や `j`/`k` で選択できます。下書き・KaTeX 重複 HTML・傍注クローンは除外。
 - **コメント**: giscus（`src/config.ts` で有効化、`IntersectionObserver` による遅延読み込み）。
 - **埋め込み**: 単独行の YouTube URL を軽量ファサード化、その他の単独行 URL をビルド時リンクカード化（失敗時は通常リンクにフォールバック）。
@@ -22,7 +23,7 @@ LaTeX の論文のように端正な組版を目指した、Astro 製の学術�
 npm install      # 依存関係のインストール
 npm run dev      # ローカル開発サーバー（下書きも表示）
 npm run check    # astro check による型・構文チェック
-npm run build    # astro build && pagefind --site dist
+npm run build    # astro build --force && pagefind --site dist
 npm run preview  # dist/ のローカル確認（検索の動作確認に利用）
 ```
 
@@ -30,6 +31,7 @@ npm run preview  # dist/ のローカル確認（検索の動作確認に利用�
 
 - **サイト名・著者名・URL・ライセンス・giscus**: `src/config.ts`
 - **利用可能なタグ一覧**: `src/data/tags.ts`
+- **シリーズ定義**: `src/data/series.ts`
 - **既定の OGP 画像**: `public/og-default.png`
 
 ## 記事の書き方
@@ -55,7 +57,7 @@ draft: false          # 省略時は false
 - **コードのファイル名**: `` ```python title="example.py" ``
 - **行番号のオン／オフ**: 既定で表示（消したい場合は `showLineNumbers=false` を指定）
 - **diff ハイライト**: `` ```diff lang="python" ``（行頭の `+` / `-`）または `ins={2}` / `del={3}`
-- **Mermaid 図**: `` ```mermaid `` で記述（図のある記事のみ遅延読み込み）
+- **Mermaid 図**: `` ```mermaid `` で記述（ビルド時に静的 SVG へ変換）
 - **TikZ 図**: `` ```tikz `` で記述（`\begin{tikzpicture}...\end{tikzpicture}` のみでも可。ビルド時に SVG 変換＋`.cache/tikz.json` にキャッシュ）
 - **YouTube 軽量埋め込み**: 単独の行に YouTube の URL を書く
 - **リンクカード**: 単独の行に HTTP(S) の URL を書く
