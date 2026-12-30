@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import { getSeries } from '../../../data/series';
-import { extractExcerpt } from '../../../lib/posts';
+import { extractExcerpt, hasMathContent } from '../../../lib/posts';
 import {
   getEpisodeSlug,
   getEpisodeUrl,
@@ -69,6 +69,8 @@ const metaDescription =
   publishedAt={episode.data.publishedAt}
   updatedAt={episode.data.updatedAt}
   draft={episode.data.draft}
+  ogImage={`/og/series/${episode.data.series}/${getEpisodeSlug(episode)}.png`}
+  hasMath={hasMathContent(episode.body)}
   seriesNav={{
     seriesId: seriesInfo.id,
     seriesTitle: seriesInfo.title,

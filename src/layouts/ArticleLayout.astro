@@ -29,6 +29,7 @@ interface Props {
   seriesNav?: SeriesNavInfo;
   backHref?: string;
   backLabel?: string;
+  hasMath?: boolean;
 }
 
 const {
@@ -44,6 +45,7 @@ const {
   seriesNav,
   backHref = '/',
   backLabel = '← 記事一覧へ戻る',
+  hasMath = false,
 } = Astro.props;
 
 const EXCLUDED_SLUGS = new Set([
@@ -73,6 +75,7 @@ const hasToc =
   ogImage={ogImage}
   publishedTime={formatIsoDate(publishedAt)}
   modifiedTime={updatedAt ? formatIsoDate(updatedAt) : undefined}
+  hasMath={hasMath}
 >
   <article class:list={['article-stage', { 'has-toc': hasToc }]} data-pagefind-body>
     <header class="article-header">

@@ -893,7 +893,7 @@ test "inferred function parameter" {
 
 以下は`@typeInfo`によるリフレクションを利用し、`inline for`中で`Narcissus`構造体のフィールド一覧を表示する例である。
 
-```zig {2-3}
+```zig
 const print = @import("std").debug.print;
 
 const Narcissus = struct {
@@ -1110,7 +1110,7 @@ const arr: [4]f32 = @Vector(4, f32){ 1, 2, 3, 4 };
 
 [^1]: 当サイトのシンタックスハイライトは [Shiki](https://github.com/shikijs/shiki) を使っている。Shikiではzigはまだサポートされていない。構文パターンはZig公式の[zig.tmLanguage.json](https://github.com/ziglang/vscode-zig/blob/master/syntaxes/zig.tmLanguage.json)で定義されているので、流用すればイケそうだ。しかし、現時点でプルリクエストする気力がないため、キーワードが一部似通っているRustのハイライトで代用している。
 [^2]: この値の実体は標準ライブラリの構造体である。
-[^3]: constの挙動に興味がある場合 https://stackoverflow.com/a/62567550/695615 も参照されたい。
+[^3]: constの挙動に興味がある場合 [Stack Overflow の解説（Zig の const の挙動）](https://stackoverflow.com/a/62567550/695615) も参照されたい。
 [^4]: このように書いてあることから分かるように、ライブラリにおいてmainは必須でない。
 [^5]: 実際には、タプルは匿名構造体の特殊パターンである。
 [^6]: もちろん、ディスクリプタ（writer）に標準出力（ディスプレイ）でなくファイルなどを指定した場合は、ディスクフルなどで現実的に失敗するケースがあるため、エラー処理を怠ってはいけない。

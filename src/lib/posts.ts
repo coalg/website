@@ -77,6 +77,18 @@ export function groupPostsByYear(posts: PostEntry[]): PostYearGroup[] {
 }
 
 /**
+ * 本文に KaTeX 数式（$...$ または $$...$$）が含まれるかを簡易判定する。
+ * コードブロック・インラインコード内の `$` は除外する。
+ */
+export function hasMathContent(body: string | undefined): boolean {
+  if (!body) return false;
+  const withoutCode = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`\n]*`/g, ' ');
+  return /\$\$[\s\S]+?\$\$|(?<!\\)\$[^$\n]+?\$/.test(withoutCode);
+}
+
+/**
  * frontmatter の description を省略したときに、
  * OGP meta / Atom summary 用のプレーンテキスト抜粋を本文から自動生成する。
  */
@@ -84,6 +96,7 @@ export function extractExcerpt(body: string | undefined, maxLength = 140): strin
   if (!body) return '';
 
   const cleaned = body
+    .replace(/^\s*(?:import|export)\s+.*$/gm, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
     .replace(/^\s*\[\^[^\]]+\]:.*$/gm, ' ')

@@ -19,16 +19,16 @@ const { series } = Astro.props;
 const episodes = await getPublishedSeriesEpisodes(series.id);
 ---
 
-<BaseLayout title={series.title} description={series.description}>
+<BaseLayout
+  title={series.title}
+  description={series.description}
+  ogImage={`/og/series/${series.id}.png`}
+>
   <div class="page-column">
     <header class="page-header page-header-simple">
       <h1 class="page-title">{series.title}</h1>
       <blockquote class="series-epigraph">{series.description}</blockquote>
-      {series.sourceUrl && (
-        <p class="series-meta">
-          全 {episodes.length} 回 ·{' '}
-        </p>
-      )}
+      <p class="series-meta">全 {episodes.length} 回</p>
     </header>
 
     {episodes.length === 0 ? (

@@ -12,11 +12,12 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { SITE } from './src/config.ts';
 import { remarkEmbeds } from './src/plugins/remark-embeds.ts';
 import { remarkMermaid } from './src/plugins/remark-mermaid.ts';
+import { remarkTcolorbox } from './src/plugins/remark-tcolorbox.ts';
 import { remarkTikz } from './src/plugins/remark-tikz.ts';
 import { rehypeAcademic } from './src/plugins/rehype-academic.ts';
 import { rehypeSidenotes } from './src/plugins/rehype-sidenotes.ts';
 
-const remarkPlugins = [remarkMath, remarkMermaid, remarkTikz, remarkEmbeds];
+const remarkPlugins = [remarkMath, remarkTcolorbox, remarkMermaid, remarkTikz, remarkEmbeds];
 
 const rehypePlugins = [
   rehypeKatex,
@@ -63,6 +64,8 @@ export default defineConfig({
   integrations: [
     expressiveCode({
       themes: ['github-light'],
+      useStyleReset: false,
+      emitExternalStylesheet: false,
       plugins: [pluginLineNumbers()],
       defaultProps: {
         wrap: false,

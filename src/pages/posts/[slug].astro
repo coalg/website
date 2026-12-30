@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { SITE } from '../../config';
-import { extractExcerpt, getPublishedPosts, type PostEntry } from '../../lib/posts';
+import { extractExcerpt, getPublishedPosts, hasMathContent, type PostEntry } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -30,7 +30,8 @@ const metaDescription = post.data.description ?? (extractExcerpt(post.body) || S
   updatedAt={post.data.updatedAt}
   tags={post.data.tags}
   draft={post.data.draft}
-  ogImage={post.data.ogImage?.src}
+  ogImage={post.data.ogImage?.src ?? `/og/posts/${post.id}.png`}
+  hasMath={hasMathContent(post.body)}
 >
   <Content />
 </ArticleLayout>

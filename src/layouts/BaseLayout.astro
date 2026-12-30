@@ -1,12 +1,5 @@
 ---
-import '@fontsource/libertinus-serif/400.css';
-import '@fontsource/libertinus-serif/400-italic.css';
-import '@fontsource/libertinus-serif/700.css';
-import '@fontsource/libertinus-serif/700-italic.css';
-import '@fontsource/libertinus-sans/400.css';
-import '@fontsource/libertinus-sans/700.css';
-import '@fontsource/libertinus-mono/400.css';
-import 'katex/dist/katex.min.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 
 import { SITE } from '../config';
@@ -23,6 +16,7 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
+  hasMath?: boolean;
 }
 
 const props = Astro.props;

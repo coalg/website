@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { SITE } from '../../config';
-import { extractExcerpt } from '../../lib/posts';
+import { extractExcerpt, hasMathContent } from '../../lib/posts';
 import { getPublishedTils, type TilEntry } from '../../lib/til';
 
 export async function getStaticPaths() {
@@ -31,7 +31,8 @@ const metaDescription = entry.data.description ?? (extractExcerpt(entry.body) ||
   updatedAt={entry.data.updatedAt}
   tags={entry.data.tags}
   draft={entry.data.draft}
-  ogImage={entry.data.ogImage?.src}
+  ogImage={entry.data.ogImage?.src ?? `/og/til/${entry.id}.png`}
+  hasMath={hasMathContent(entry.body)}
   backHref="/til/"
   backLabel="← TIL一覧へ戻る"
 >

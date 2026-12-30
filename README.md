@@ -15,7 +15,8 @@ Astro 製の静的ブログサイトです。
 - **検索**: ヘッダの虫眼鏡アイコン（または `Ctrl/Cmd + K`）から開く本文幅モーダルで、Pagefind によるサーバーレス静的検索（専用ページなし）。`Enter` で入力欄から結果へ移動し、`↑`/`↓` や `j`/`k` で選択できます。下書き・KaTeX 重複 HTML・傍注クローンは除外。
 - **コメント**: giscus（`src/config.ts` で有効化、`IntersectionObserver` による遅延読み込み）。
 - **埋め込み**: 単独行の YouTube URL を軽量ファサード化、その他の単独行 URL をビルド時リンクカード化（失敗時は通常リンクにフォールバック）。
-- **配信物**: Atom 1.0 フィード（`/atom.xml`）、サイトマップ、OGP、404 ページ、About ページ。
+- **枠囲みボックス**: 枠の上辺にタイトルラベルが乗るデザインで、`:::box[タイトル]` などのコンテナ記法（`.md` / `.mdx` 両対応）と MDX 用 `<Box>` コンポーネントを提供。
+- **配信物**: 記事タイトル入り OGP 画像のビルド時自動生成（`/og-default.png`・`/og/**/*.png`）、Atom 1.0 フィード（`/atom.xml`）、サイトマップ、404 ページ、About ページ。
 
 ## コマンド
 
@@ -32,7 +33,7 @@ npm run preview  # dist/ のローカル確認（検索の動作確認に利用�
 - **サイト名・著者名・URL・ライセンス・giscus**: `src/config.ts`
 - **利用可能なタグ一覧**: `src/data/tags.ts`
 - **シリーズ定義**: `src/data/series.ts`
-- **既定の OGP 画像**: `public/og-default.png`
+- **OGP 画像テンプレート**: `src/lib/og.ts`（ビルド時に `/og-default.png` と各記事用 `/og/**/*.png` を自動生成）
 
 ## 記事の書き方
 
@@ -59,6 +60,7 @@ draft: false          # 省略時は false
 - **diff ハイライト**: `` ```diff lang="python" ``（行頭の `+` / `-`）または `ins={2}` / `del={3}`
 - **Mermaid 図**: `` ```mermaid `` で記述（ビルド時に静的 SVG へ変換）
 - **TikZ 図**: `` ```tikz `` で記述（`\begin{tikzpicture}...\end{tikzpicture}` のみでも可。ビルド時に SVG 変換＋`.cache/tikz.json` にキャッシュ）
+- **枠囲みボックス**: `:::box[タイトル]` ... `:::` で記述（`box` / `note` / `theorem` / `definition` / `proposition` / `lemma` / `example` / `tip` / `warning` / `caution` に対応。タイトル省略や数式入りタイトルも可。MDX では `import Box from '../../../components/Box.astro'` の `<Box title="..." variant="...">` も利用可能）
 - **YouTube 軽量埋め込み**: 単独の行に YouTube の URL を書く
 - **リンクカード**: 単独の行に HTTP(S) の URL を書く
 
