@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Print Stylesheet (@media print)
+   Clean, ink-friendly pagination for articles, exercises, code blocks,
+   tables, math, diagrams, framed boxes, and sidenotes/footnotes.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 18mm 16mm 20mm;
+  }
+
+  :root {
+    --color-bg: #fff;
+    --color-surface: #fff;
+    --color-text: #111;
+    --color-muted: #4a4a50;
+    --color-border: #c8c8ce;
+    --color-rule-strong: #111;
+    --color-accent: #111;
+  }
+
+  html {
+    font-size: 10pt;
+    line-height: 1.72;
+    background: #fff;
+    color: #111;
+  }
+
+  body {
+    /* Remove flex column + min-height: 100vh which breaks pagination */
+    display: block;
+    min-height: auto;
+    background: #fff;
+    color: #111;
+    font-size: 1rem;
+  }
+
+  /* Hide non-printable UI chrome */
+  .skip-link,
+  .site-nav,
+  .search-trigger,
+  .search-modal,
+  .article-toc-rail,
+  .article-toc-mobile,
+  .heading-anchor,
+  .external-link-icon,
+  .article-footer,
+  .comments-section,
+  .back-link,
+  .site-footer-links,
+  .expressive-code .copy,
+  .sidenote,
+  .article-footnotes [data-footnote-backref] {
+    display: none !important;
+  }
+
+  /* Minimal header & footer */
+  .site-header {
+    padding: 0 0 0.55rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 0.5pt solid #ccc;
+    background: #fff;
+  }
+
+  .site-header-inner {
+    max-width: none;
+  }
+
+  .site-title {
+    font-size: 0.85rem;
+    color: #4a4a50;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    padding: 0.7rem 0 0;
+    border-top: 0.5pt solid #ccc;
+    font-size: 0.78rem;
+    color: #4a4a50;
+  }
+
+  .site-footer-inner {
+    max-width: none;
+  }
+
+  /* Container / content-visibility / breakout resets */
+  .site-main {
+    container-type: normal;
+    padding: 0;
+  }
+
+  .page-column,
+  .article-stage,
+  .article-header,
+  .article-prose {
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .article-header {
+    margin-bottom: 1.6rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .article-title {
+    font-size: 1.75rem;
+  }
+
+  /* Prevent off-screen blocks from printing blank */
+  .article-prose .expressive-code,
+  .article-prose .table-wrapper,
+  .article-prose .mermaid-diagram,
+  .article-prose .tikz-diagram {
+    content-visibility: visible;
+    contain: none;
+    contain-intrinsic-size: auto;
+  }
+
+  .article-prose > .expressive-code,
+  .article-prose > .table-wrapper,
+  .article-prose > .katex-display,
+  .article-prose > .mermaid-diagram,
+  .article-prose > .tikz-diagram,
+  .exercise-question-body > .expressive-code,
+  .exercise-question-body > .table-wrapper,
+  .exercise-question-body > .katex-display,
+  .exercise-question-body > .mermaid-diagram,
+  .exercise-question-body > .tikz-diagram {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    overflow: visible;
+  }
+
+  /* Links & drop cap */
+  a,
+  a:visited {
+    color: #111;
+  }
+
+  .article-prose a {
+    text-decoration: underline;
+    text-decoration-color: #777;
+    text-underline-offset: 0.16em;
+  }
+
+  .tag-link,
+  .article-series-kicker a,
+  .post-list-link,
+  .series-list-title {
+    text-decoration: none;
+  }
+
+  .article-prose > p:first-child::first-letter {
+    color: #111;
+  }
+
+  /* Sidenotes & Footnotes: print all sidenotes at the bottom */
+  .article-footnotes-responsive {
+    display: block !important;
+  }
+
+  .article-footnotes {
+    margin-top: 2rem;
+    padding-top: 0.9rem;
+    font-size: 0.86rem;
+    color: #333;
+  }
+
+  .article-footnotes ol.explicit-footnote-list > li::before {
+    color: #111;
+  }
+
+  /* Expressive Code blocks: paginate line-by-line without clipping */
+  .site-main .expressive-code .frame {
+    box-shadow: none;
+  }
+
+  .site-main .expressive-code .frame .header {
+    break-after: avoid;
+    page-break-after: avoid;
+    background: #fff;
+  }
+
+  .site-main .expressive-code pre {
+    display: block;
+    overflow: visible;
+    background: #fff;
+    border-top-color: #111;
+    border-bottom-color: #111;
+  }
+
+  .site-main .expressive-code pre > code {
+    display: block;
+    width: 100%;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .site-main .expressive-code .ec-line {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .site-main .expressive-code .ec-line .code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .site-main .expressive-code .ec-line .code span.indent {
+    white-space: pre;
+  }
+
+  .site-main .expressive-code .gutter .ln {
+    color: #666;
+  }
+
+  .site-main .expressive-code .ec-line.ins,
+  .site-main .expressive-code .ec-line.del,
+  .site-main .expressive-code .ec-line.mark {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .article-prose :not(pre) > code {
+    background: transparent;
+    border-color: #bbb;
+  }
+
+  /* Tables, Figures, Diagrams, Math */
+  .table-wrapper {
+    overflow: visible;
+  }
+
+  .article-prose table {
+    font-size: 0.84rem;
+    width: 100%;
+  }
+
+  .article-prose thead {
+    display: table-header-group;
+  }
+
+  .article-prose tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .article-prose thead th {
+    white-space: normal;
+  }
+
+  .article-prose img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .mermaid-diagram,
+  .tikz-diagram {
+    overflow: visible;
+    border-color: #ccc;
+    background: #fff;
+    padding: 0.85rem;
+  }
+
+  .mermaid-diagram > svg,
+  .tikz-diagram svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .katex-display {
+    overflow: visible;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Framed boxes & blockquotes (readable without background graphics) */
+  .tcolorbox {
+    background: #fff;
+    border-color: var(--tcb-border, #222);
+  }
+
+  .tcolorbox-title {
+    background: #fff;
+    color: var(--tcb-title-bg, #111);
+    border: 1px solid var(--tcb-border, #222);
+  }
+
+  .article-prose .tcolorbox-title :not(pre) > code,
+  .article-prose .tcolorbox-title > code {
+    background: transparent;
+    border: 1px solid #bbb;
+  }
+
+  .info-box,
+  .notice-box {
+    background: #fff;
+    border-color: #bbb;
+    border-left-color: #222;
+  }
+
+  .article-prose blockquote {
+    border-left-color: #555;
+    color: #333;
+  }
+
+  /* Embeds: print plain metadata + URL */
+  .link-card {
+    background: #fff;
+    border-color: #bbb;
+    text-decoration: none;
+  }
+
+  .link-card::after {
+    content: attr(href);
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #4a4a50;
+    overflow-wrap: anywhere;
+  }
+
+  .link-card-title {
+    color: #111;
+  }
+
+  .yt-facade {
+    aspect-ratio: auto;
+    background: #fff;
+    border: 1px solid #bbb;
+    padding: 0.75rem 1rem;
+  }
+
+  .yt-facade-thumb,
+  .yt-facade-play {
+    display: none !important;
+  }
+
+  .yt-facade-link {
+    color: #111;
+    text-decoration: none;
+  }
+
+  .yt-facade-label {
+    position: static;
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: #111;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .yt-facade-link::after {
+    content: attr(href);
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #4a4a50;
+    overflow-wrap: anywhere;
+  }
+
+  /* Pagination control */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .exercise-question-header,
+  .exercise-table-caption {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  figure,
+  .article-figure,
+  .tcolorbox,
+  .info-box,
+  .notice-box,
+  .link-card-wrapper,
+  .yt-facade,
+  .mermaid-diagram,
+  .tikz-diagram,
+  blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

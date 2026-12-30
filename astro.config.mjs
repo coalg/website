@@ -20,6 +20,9 @@ export default defineConfig({
   site: SITE.url,
   output: 'static',
   trailingSlash: 'always',
+  build: {
+    assets: 'assets',
+  },
   integrations: [
     expressiveCode({
       themes: ['github-light'],
