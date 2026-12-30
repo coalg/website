@@ -512,13 +512,13 @@ a:hover {
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--color-border);
   font-size: 1.35rem;
-  clear: both;
+  clear: left;
 }
 
 .article-prose h3 {
   margin: 2rem 0 0.7rem;
   font-size: 1.14rem;
-  clear: both;
+  clear: left;
 }
 
 .article-prose h4 {
@@ -584,7 +584,7 @@ a:hover {
   border-top: 1px solid var(--color-border);
   margin: 2.5rem auto;
   width: 35%;
-  clear: both;
+  clear: left;
 }
 
 /* Inline Code */
@@ -775,24 +775,61 @@ a:hover {
   }
 }
 
-/* Expressive Code Spacing & Pygmentize-style Minimal Frame */
+/* Expressive Code Spacing & LaTeX listings-style Top/Bottom Rules */
 .article-prose .expressive-code {
   margin-top: 1.6rem;
   margin-bottom: 1.6rem;
 }
 
-.expressive-code .frame.has-title:not(.is-terminal) .header {
-  border-bottom: 1px solid var(--color-border);
+.site-main .expressive-code .frame {
+  border-radius: 0;
 }
 
-.expressive-code .frame.has-title:not(.is-terminal) .title {
-  padding-block: 0.3rem;
-  padding-inline: 0.85rem;
+.site-main .expressive-code .frame pre {
+  border: 0;
+  border-top: 1px solid var(--color-rule-strong);
+  border-bottom: 1px solid var(--color-rule-strong);
+  border-radius: 0;
+  background: var(--color-bg);
+}
+
+.site-main .expressive-code .frame.has-title pre,
+.site-main .expressive-code .frame.is-terminal pre {
+  border-top: 0;
+}
+
+.site-main .expressive-code .frame.has-title:not(.is-terminal) .header {
+  border-top: 0;
+  border-bottom: 1px solid var(--color-rule-strong);
+  border-radius: 0;
+  background: var(--color-bg);
+}
+
+.site-main .expressive-code .frame.has-title:not(.is-terminal) .header::before {
+  border: 0;
+}
+
+.site-main .expressive-code .frame.has-title:not(.is-terminal) .title {
+  padding-block: 0.15rem 0.3rem;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
   font-size: 0.78rem;
   color: var(--color-muted);
 }
 
-.expressive-code .gutter .ln {
+.site-main .expressive-code .frame.is-terminal .header {
+  border: 0;
+  border-bottom: 1px solid var(--color-rule-strong);
+  border-radius: 0;
+  background: var(--color-bg);
+}
+
+.site-main .expressive-code .frame.is-terminal .header::after {
+  border-bottom: 0;
+}
+
+.site-main .expressive-code .gutter .ln {
   color: #8c8c96;
   font-size: 0.78rem;
 }
@@ -820,7 +857,7 @@ a:hover {
 .article-figure {
   margin: 1.8rem 0;
   padding: 0;
-  clear: both;
+  clear: left;
 }
 
 .article-figure img {
@@ -1039,7 +1076,7 @@ sup.footnote-ref-explicit a {
   background: #141414;
   border: 1px solid var(--color-border);
   border-radius: 3px;
-  clear: both;
+  clear: left;
 }
 
 .yt-facade-link {
@@ -1119,7 +1156,7 @@ sup.footnote-ref-explicit a {
 .link-card-wrapper {
   margin: 1.5rem 0;
   max-width: 100%;
-  clear: both;
+  clear: left;
 }
 
 .link-card {
@@ -1373,7 +1410,7 @@ sup.footnote-ref-explicit a {
 }
 
 .info-box {
-  clear: both;
+  clear: left;
   margin: 1.5rem 0;
   padding: 0.85rem 1.1rem;
   border: 1px solid var(--color-border);
