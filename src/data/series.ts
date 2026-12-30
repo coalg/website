@@ -14,6 +14,11 @@ export const SERIES = {
     description: '常識とはかけ離れて見える問題でも、時には事実を映し出している。',
     sourceUrl: 'https://github.com/coalg/diary/issues/13',
   },
+  'programming-exercises': {
+    title: 'プログラミング演習問題集',
+    description: '手を動かして基礎文法・データ構造・問題解決を鍛えるプログラミング演習問題集。',
+    sourceUrl: 'https://github.com/coalg/notebook/tree/main/exercises',
+  },
 } as const satisfies Record<string, SeriesDefinition>;
 
 export type SeriesId = keyof typeof SERIES;

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -121,5 +123,46 @@ export default defineConfig({
   markdown: {
     remarkPlugins,
     rehypePlugins,
+  },
+  vite: {
+    plugins: [
+      {
+        name: 'serve-dist-pagefind',
+        configureServer(server) {
+          const pagefindDir = path.resolve(process.cwd(), 'dist', 'pagefind');
+          const mimeTypes = {
+            '.js': 'application/javascript; charset=utf-8',
+            '.json': 'application/json; charset=utf-8',
+            '.css': 'text/css; charset=utf-8',
+            '.wasm': 'application/wasm',
+          };
+
+          server.middlewares.use((req, res, next) => {
+            const rawUrl = req.url ?? '';
+            if (!rawUrl.startsWith('/pagefind/')) {
+              next();
+              return;
+            }
+
+            const pathname = decodeURIComponent(rawUrl.split('?')[0]);
+            const rel = pathname.slice('/pagefind/'.length);
+            const filePath = path.resolve(pagefindDir, rel);
+
+            if (
+              !filePath.startsWith(pagefindDir + path.sep) ||
+              !fs.existsSync(filePath) ||
+              !fs.statSync(filePath).isFile()
+            ) {
+              next();
+              return;
+            }
+
+            const ext = path.extname(filePath).toLowerCase();
+            res.setHeader('Content-Type', mimeTypes[ext] ?? 'application/octet-stream');
+            fs.createReadStream(filePath).pipe(res);
+          });
+        },
+      },
+    ],
   },
 });

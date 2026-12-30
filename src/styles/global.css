@@ -302,7 +302,32 @@ a:hover {
 .site-footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 1.25rem;
+}
+
+.site-footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-muted);
+  text-decoration: none;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.site-footer-icon-link:visited {
+  color: var(--color-muted);
+}
+
+.site-footer-icon-link:hover,
+.site-footer-icon-link:focus-visible {
+  color: var(--color-accent);
 }
 
 /* Minimalist Year-Grouped Post List */
@@ -578,7 +603,12 @@ a:hover {
 .article-prose > .table-wrapper,
 .article-prose > .katex-display,
 .article-prose > .mermaid-diagram,
-.article-prose > .tikz-diagram {
+.article-prose > .tikz-diagram,
+.exercise-question-body > .expressive-code,
+.exercise-question-body > .table-wrapper,
+.exercise-question-body > .katex-display,
+.exercise-question-body > .mermaid-diagram,
+.exercise-question-body > .tikz-diagram {
   clear: both;
   --breakout-width: min(100cqi, calc(var(--measure) + 2 * var(--breakout-side)));
   width: var(--breakout-width);
@@ -1531,4 +1561,60 @@ sup.footnote-ref-explicit a {
   .episode-pager-next {
     text-align: left;
   }
+}
+
+/* Exercise Question Blocks */
+.exercise-question {
+  margin: 1.5rem 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.exercise-question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-sans);
+}
+
+.exercise-question-num {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise-question-points {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exercise-question-body > :first-child {
+  margin-top: 0;
+}
+
+.exercise-question-body > :last-child {
+  margin-bottom: 0;
+}
+
+.exercise-question-body .expressive-code {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exercise-question-body .table-wrapper {
+  margin-top: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.exercise-table-caption {
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-muted);
 }

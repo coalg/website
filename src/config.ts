@@ -11,7 +11,9 @@ export const SITE = {
     name: 'coalg',
     bio: '',
     links: [
-      { label: 'GitHub', url: 'https://github.com/coalg' },
+      { icon: 'zenn', label: 'Zenn', url: 'https://zenn.dev/coalg' },
+      { icon: 'qiita', label: 'Qiita', url: 'https://qiita.com/coalg' },
+      { icon: 'github', label: 'GitHub', url: 'https://github.com/coalg' },
     ],
   },
 } as const;
