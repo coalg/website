@@ -26,7 +26,7 @@ Cloudflare Pages 側では Git リポジトリと連携し、次の設定だけ�
 
 - ビルドコマンド: `npm run build`（内部で `astro build && pagefind --site dist` を実行）
 - 出力ディレクトリ: `dist`
-- Node.js バージョン: `22`（`.node-version` に記載）
+- Node.js バージョン: `26`（`.node-version` に記載）
 
 ```bash title="cloudflare-pages-build.sh"
 npm run build

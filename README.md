@@ -70,4 +70,4 @@ Git リポジトリと Cloudflare Pages を連携し、以下を設定します�
 
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
-- **Node.js version**: `22`（`.node-version` に指定済み）
+- **Node.js version**: `26`（`.node-version` に指定済み）

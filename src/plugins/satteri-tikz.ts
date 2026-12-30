@@ -2,10 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import type { Root, Code, Paragraph } from 'mdast';
-import type { Element, ElementContent } from 'hast';
-import { fromHtml } from 'hast-util-from-html';
-import { visit } from 'unist-util-visit';
+import { defineHastPlugin, htmlToHast, type HastNode } from 'satteri';
 
 type TikzCache = Record<string, string>;
 type Tex2SvgFn = (input: string, options?: Record<string, unknown>) => Promise<string>;
@@ -77,44 +74,50 @@ function normalizeTikzSource(raw: string): string {
   return `\\begin{document}\n\\begin{tikzpicture}\n${trimmed}\n\\end{tikzpicture}\n\\end{document}`;
 }
 
-function sanitizeHastForMdx(node: ElementContent): ElementContent | null {
+function getClassList(props: Record<string, unknown> | undefined): string[] {
+  const cls = props?.className;
+  if (Array.isArray(cls)) return cls.map(String);
+  if (typeof cls === 'string') return cls.split(/\s+/).filter(Boolean);
+  return [];
+}
+
+function sanitizeHastForMdx(node: HastNode): HastNode | null {
   if (node.type === 'comment') return null;
-  if (node.type === 'text') return node;
+  if (node.type === 'text') return { type: 'text', value: node.value };
   if (node.type !== 'element') return null;
 
-  const nextProps: Element['properties'] = {};
+  const nextProps: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(node.properties ?? {})) {
-    // MDX の JSX コンパイルでエラーになりやすい xmlns:* 属性を除去する
     if (key.includes(':') && key !== 'xml:space') continue;
-    nextProps[key] = value;
+    nextProps[key] = Array.isArray(value) ? [...value] : value;
   }
 
-  const children: ElementContent[] = [];
+  const children: HastNode[] = [];
   for (const child of node.children ?? []) {
-    const cleaned = sanitizeHastForMdx(child);
+    const cleaned = sanitizeHastForMdx(child as HastNode);
     if (cleaned) children.push(cleaned);
   }
 
   return {
-    ...node,
-    properties: nextProps,
-    children,
+    type: 'element',
+    tagName: node.tagName,
+    properties: nextProps as Record<string, never>,
+    children: children as never,
   };
 }
 
-function parseSvgToHastChildren(svg: string): ElementContent[] {
+function parseSvgToHastChildren(svg: string): HastNode[] {
   const stripped = svg
     .replace(/<\?xml[\s\S]*?\?>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .trim();
 
-  const fragment = fromHtml(stripped, { fragment: true });
-  const children: ElementContent[] = [];
+  const fragment = htmlToHast(stripped, { fragment: true });
+  if (fragment.type !== 'root') return [];
+  const children: HastNode[] = [];
   for (const child of fragment.children) {
-    if (child.type === 'element' || child.type === 'text' || child.type === 'comment') {
-      const cleaned = sanitizeHastForMdx(child);
-      if (cleaned) children.push(cleaned);
-    }
+    const cleaned = sanitizeHastForMdx(child as HastNode);
+    if (cleaned) children.push(cleaned);
   }
   return children;
 }
@@ -152,78 +155,75 @@ async function compileTikz(rawSource: string): Promise<string> {
 }
 
 /**
- * ```tikz コードブロックをビルド時に node-tikzjax で静的 SVG に変換する remark プラグイン。
- * .cache/tikz.json にキャッシュし、MD と MDX の双方で動作するよう data.hName / hChildren を使用する。
+ * ```tikz コードブロックをビルド時に node-tikzjax で静的 SVG に変換する Sätteri hast プラグイン。
+ * Expressive Code より前に実行する必要がある。
  */
-export function remarkTikz() {
-  return async (tree: Root): Promise<void> => {
-    const targets: Array<{
-      node: Code;
-      index: number;
-      parent: { children: unknown[] };
-    }> = [];
+export function satteriTikz() {
+  return defineHastPlugin({
+    name: 'satteri-tikz',
+    element: {
+      filter: ['pre'],
+      async visit(node, ctx) {
+        const code = node.children?.find(
+          (c) => c.type === 'element' && c.tagName === 'code'
+        );
+        if (!code || code.type !== 'element') return;
 
-    visit(tree, 'code', (node: Code, index, parent) => {
-      if (index === undefined || !parent) return;
-      if (node.lang?.toLowerCase() !== 'tikz') return;
-      targets.push({
-        node,
-        index,
-        parent: parent as { children: unknown[] },
-      });
-    });
+        const codeData = code.data as Record<string, unknown> | undefined;
+        const lang = typeof codeData?.lang === 'string' ? codeData.lang.toLowerCase() : undefined;
+        const isTikz =
+          lang === 'tikz' || getClassList(code.properties).includes('language-tikz');
+        if (!isTikz) return;
 
-    for (const target of targets) {
-      try {
-        const svg = await compileTikz(target.node.value);
-        const hChildren = parseSvgToHastChildren(svg);
-        if (hChildren.length === 0) {
-          throw new Error('Parsed SVG fragment was empty');
-        }
+        const source = ctx.textContent(code).replace(/\n$/, '');
 
-        const figureNode: Paragraph = {
-          type: 'paragraph',
-          data: {
-            hName: 'figure',
-            hProperties: {
+        try {
+          const svg = await compileTikz(source);
+          const children = parseSvgToHastChildren(svg);
+          if (children.length === 0) {
+            throw new Error('Parsed TikZ SVG fragment was empty');
+          }
+
+          return {
+            type: 'element',
+            tagName: 'figure',
+            properties: {
               className: ['tikz-diagram'],
               'data-pagefind-ignore': 'all',
             },
-            hChildren,
-          },
-          children: [],
-        };
+            children: children as never,
+          };
+        } catch (err) {
+          console.warn(
+            '[tikz] failed to compile TikZ diagram (falling back to source block):',
+            err instanceof Error ? err.message : err
+          );
 
-        target.parent.children[target.index] = figureNode;
-      } catch (err) {
-        console.warn(
-          '[tikz] failed to compile TikZ diagram (falling back to source block):',
-          err instanceof Error ? err.message : err
-        );
-
-        const fallbackNode: Paragraph = {
-          type: 'paragraph',
-          data: {
-            hName: 'figure',
-            hProperties: {
+          return {
+            type: 'element',
+            tagName: 'figure',
+            properties: {
               className: ['tikz-diagram', 'tikz-error'],
               'data-pagefind-ignore': 'all',
             },
-          },
-          children: [
-            {
-              type: 'emphasis',
-              data: {
-                hName: 'pre',
-                hProperties: {},
+            children: [
+              {
+                type: 'element',
+                tagName: 'pre',
+                properties: {},
+                children: [
+                  {
+                    type: 'element',
+                    tagName: 'code',
+                    properties: {},
+                    children: [{ type: 'text', value: source }],
+                  },
+                ],
               },
-              children: [{ type: 'text', value: target.node.value }],
-            },
-          ],
-        };
-
-        target.parent.children[target.index] = fallbackNode;
-      }
-    }
-  };
+            ],
+          };
+        }
+      },
+    },
+  });
 }
