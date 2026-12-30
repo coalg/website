@@ -1,0 +1,21 @@
+---
+interface Props {
+  id?: string;
+  num: number;
+  points?: number;
+}
+
+const { id, num, points } = Astro.props;
+---
+
+<section class="exercise-question" id={id}>
+  <header class="exercise-question-header">
+    <span class="exercise-question-num">問{num}</span>
+    {points !== undefined && (
+      <span class="exercise-question-points">{points} pt</span>
+    )}
+  </header>
+  <div class="exercise-question-body">
+    <slot />
+  </div>
+</section>
