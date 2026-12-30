@@ -11,12 +11,12 @@ export interface SeriesDefinition {
 export const SERIES = {
   'weird-bug-folklore': {
     title: '特異なバグの民間伝承',
-    description: '常識とはかけ離れて見える問題でも、時には事実を映し出している。',
+    description: '「常識とはかけ離れて見える問題でも、時には事実を映し出している」 デバッグ戦記翻訳集',
     sourceUrl: 'https://github.com/coalg/diary/issues/13',
   },
   'programming-exercises': {
     title: 'プログラミング演習問題集',
-    description: '手を動かして基礎文法・データ構造・問題解決を鍛えるプログラミング演習問題集。',
+    description: '手を動かしてまなぶプログラミング演習問題集。',
     sourceUrl: 'https://github.com/coalg/notebook/tree/main/exercises',
   },
 } as const satisfies Record<string, SeriesDefinition>;
