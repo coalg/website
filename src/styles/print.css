@@ -51,7 +51,8 @@
   .site-footer-links,
   .expressive-code .copy,
   .sidenote,
-  .article-footnotes [data-footnote-backref] {
+  .article-footnotes [data-footnote-backref],
+  .pretext-art-controls {
     display: none !important;
   }
 
@@ -126,6 +127,7 @@
   .article-prose > .katex-display,
   .article-prose > .mermaid-diagram,
   .article-prose > .tikz-diagram,
+  .article-prose > .pretext-art-figure,
   .exercise-question-body > .expressive-code,
   .exercise-question-body > .table-wrapper,
   .exercise-question-body > .katex-display,
@@ -391,6 +393,7 @@
 
   figure,
   .article-figure,
+  .pretext-art-figure,
   .tcolorbox,
   .info-box,
   .notice-box,

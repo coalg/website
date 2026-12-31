@@ -1,0 +1,453 @@
+---
+title: このブログで使える Markdown 記法と機能一覧
+description: 本ブログでサポートしている拡張 Markdown 記法・MDX コンポーネント・組版・図表・埋め込み・検索・印刷機能の包括的リファレンス。
+publishedAt: 2026-12-31
+tags:
+  - typography
+  - computing
+  - notes
+draft: true
+---
+
+import Box from '../../../components/Box.astro';
+import Info from '../../../components/Info.astro';
+import ExerciseQuestion from '../../../components/ExerciseQuestion.astro';
+import PretextGenerativeArt from '../../../components/PretextGenerativeArt.astro';
+
+本稿は、このブログの Markdown / MDX で利用できる記法・カスタムコンポーネント・ビルド時変換・サイト全体機能をまとめたリファレンスである[^1]。最初の段落の先頭 1 文字にはドロップキャップ（飾り文字）が自動で適用される。なお、本記事自体は `draft: true` の下書きとして置いてあるため、本番ビルドには含まれない[^fn-1]。
+
+## Frontmatter とコンテンツ構成
+
+記事は以下の 3 つのコレクションで管理され、いずれも `.md`（通常の Markdown）と `.mdx`（Astro コンポーネントを埋め込める Markdown）の両方に対応する。
+
+- `src/content/posts/<slug>/index.md`（または `.mdx`）: 通常記事（`/posts/<slug>/`）
+- `src/content/til/<slug>/index.md`（または `.mdx`）: 短いメモ（`/til/<slug>/`）
+- `src/content/series/<seriesId>/<slug>.md`（または `.mdx`）: 連載・翻訳シリーズ各話（`/series/<seriesId>/<slug>/`）
+
+`posts` の Frontmatter スキーマ（`src/content.config.ts`）は次の通りで、型や値の不備があるとビルドが失敗する。
+
+| 項目 | 必須 | 説明 |
+| --- | --- | --- |
+| `title` | 必須 | 記事タイトル（空文字不可） |
+| `publishedAt` | 必須 | 公開日（`YYYY-MM-DD` 形式） |
+| `updatedAt` | 任意 | 更新日（`publishedAt` 以降のみ許可） |
+| `tags` | 必須 | `src/data/tags.ts` に定義済みのタグ ID 配列（`til` では省略可・既定 `[]`） |
+| `description` | 任意 | 概要（省略時は本文冒頭から自動抜粋） |
+| `draft` | 任意 | 下書きフラグ（省略時は `false`。`true` はローカル開発時のみ表示） |
+| `ogImage` | 任意 | 記事個別の OGP 画像（省略時はタイトル入りの `1200×630` PNG を自動生成） |
+
+```yaml title="frontmatter-example.yaml" showLineNumbers=false
+---
+title: 記事タイトル
+publishedAt: 2026-12-31
+updatedAt: 2027-01-02
+tags:
+  - typography
+  - computing
+draft: false
+# description: 概要（省略可）
+# ogImage: ./og.png（省略可）
+---
+```
+
+## 基本組版・見出し・目次・外部リンク
+
+見出しは `##`（`h2`）・`###`（`h3`）・`####`（`h4`）を使う。すべての見出しには自動で ID と末尾の `#` アンカーリンク（ホバーまたはフォーカス時に表示）が付与される。
+
+- **目次（TOC）**: `h2` と `h3` を自動抽出する。広い画面（`80rem` / `1280px` 以上）では記事左余白に追従表示され、狭い画面では記事上部の折りたたみ（`<details>`）に切り替わる。見出しが「参考文献」1 件のみの場合は非表示になる。
+- **ドロップキャップ**: 本文直下の最初の段落（`> p:first-child`）の先頭 1 文字が大きく装飾される。
+
+### GFM 基本記法の表示例
+
+**太字**・*斜体*・~~打ち消し線~~・`inline_code()`・[内部リンク](/about/)・[Astro 公式ドキュメント](https://docs.astro.build/) のように記述する。外部リンクには自動で `↗` が付き、`rel="noopener noreferrer"` が付与される（同一タブ遷移）。
+
+- 箇条書き項目 1
+  - ネストした項目
+- 箇条書き項目 2
+
+1. 番号付きリスト 1
+2. 番号付きリスト 2
+
+- [x] 完了済みタスク
+- [ ] 未完了タスク
+
+> 引用ブロックは左側にアクセントカラーの縦線が引かれる。
+> 複数行でも一つのブロックとして組版される。
+
+---
+
+### 水平線と長い URL の折り返し
+
+`---` は中央寄せの短い水平線になる。本文に長い URL を置いてもページ全体が横スクロールしないよう折り返す: https://example.org/documentation/typography/satteri-pipeline/very-long-segment-without-spaces-or-natural-break-points-1234567890
+
+## 傍注と末尾脚注
+
+本ブログでは GFM の脚注記法を識別子のプレフィックスで 2 種類に振り分けている（いずれも JavaScript 不要）。
+
+| 記法 | 識別子の条件 | 番号形式 | 広い画面（1280px 以上） | 狭い画面 / 印刷時 |
+| --- | --- | --- | --- | --- |
+| 傍注 | 通常の識別子（例: `[^1]`） | `1, 2, ...` | 右余白に表示 | 記事末尾に表示 |
+| 脚注 | `fn-` / `fn_` / `foot-` / `foot_` 始まり（例: `[^fn-1]`） | `†1, †2, ...` | 記事末尾に常設 | 記事末尾に常設 |
+
+傍注にはインライン数式 $e^{i\pi} + 1 = 0$ を含めたり[^2]、複数段落の注釈を書いたりできる[^3]。同じ脚注を複数箇所から参照しても ID が衝突しないよう、傍注クローン側では `id` を除去し、検索インデックス（Pagefind）からも `data-pagefind-ignore="all"` で除外している[^fn-2]。
+
+```markdown showLineNumbers=false
+通常の傍注はここに書く[^1]。末尾に固定したい脚注はこちら[^fn-1]。
+
+[^1]: 広い画面では右余白に傍注として表示される。数式 $x^2$ も使える。
+[^fn-1]: `fn-` または `foot-` 始まりは常に記事末尾の「脚注」に置かれる。
+```
+
+## 数式（KaTeX）
+
+Sätteri の `math` 機能でパースし、ビルド時に KaTeX で静的 HTML + MathML に変換する。数式を含む記事だけが `katex.min.css` を読み込むため、数式のない記事は余分な CSS を読み込まない。
+
+インライン数式は `$...$` で記述する。たとえばコーシー・シュワルツの不等式は $|\langle u, v \rangle| \le \|u\|_2 \|v\|_2$ と書ける。
+
+ディスプレイ数式は `$$...$$` で記述する（左右にはみ出し表示され、さらに広い場合は数式枠内で横スクロールする）。
+
+```markdown showLineNumbers=false
+$$
+\begin{aligned}
+J(x) &= \|Ax - b\|_2^2 \\
+     &= x^\top A^\top A x - 2 b^\top A x + b^\top b \\
+\nabla_x J(x) &= 2 A^\top A x - 2 A^\top b = 0
+\end{aligned}
+$$
+```
+
+$$
+\begin{aligned}
+J(x) &= \|Ax - b\|_2^2 \\
+     &= x^\top A^\top A x - 2 b^\top A x + b^\top b \\
+\nabla_x J(x) &= 2 A^\top A x - 2 A^\top b = 0
+\end{aligned}
+$$
+
+また、`katex-html` 側には `data-pagefind-ignore="all"` を付与して検索抜粋の重複を防いでいる。
+
+## コードブロック（Expressive Code）
+
+上下罫線のシンプルなスタイルで、**行番号は既定でオン**、右上にコピーボタンが付く（JavaScript 無効時はコピーボタンを非表示）。本文幅から左右にはみ出して広く表示され、さらに長い行はブロック内で横スクロールする。
+
+### 基本（言語指定＋行番号）
+
+```ts
+export function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+```
+
+### ファイル名付き（`title="..."`）
+
+ファイル名を指定すると、上枠ではなくファイル名ヘッダの下に実線が引かれる。
+
+````markdown showLineNumbers=false
+```ts title="residual.ts"
+export function residualNorm(a: number[][], x: number[], b: number[]): number {
+  let sumSq = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    const predicted = a[i].reduce((acc, coeff, j) => acc + coeff * x[j], 0);
+    const diff = predicted - b[i];
+    sumSq += diff * diff;
+  }
+  return Math.sqrt(sumSq);
+}
+```
+````
+
+```ts title="residual.ts"
+export function residualNorm(a: number[][], x: number[], b: number[]): number {
+  let sumSq = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    const predicted = a[i].reduce((acc, coeff, j) => acc + coeff * x[j], 0);
+    const diff = predicted - b[i];
+    sumSq += diff * diff;
+  }
+  return Math.sqrt(sumSq);
+}
+```
+
+### ターミナル表示（`sh` / `frame="terminal"`）
+
+```sh
+npm run check
+npm run build
+# => dist/ に静的サイトと dist/pagefind/ に検索インデックスを生成
+```
+
+### 行番号なし（`showLineNumbers=false`）
+
+```json showLineNumbers=false
+{
+  "name": "academic-blog",
+  "type": "module"
+}
+```
+
+### 行ハイライト・挿入／削除マーク（`{2} ins={4} del={3}`）
+
+```python {2} del={3} ins={4} title="highlight_demo.py"
+def solve(A, b):
+    # 条件数が大きい行列では直接逆行列を避ける
+    return np.linalg.inv(A.T @ A) @ A.T @ b
+    return np.linalg.lstsq(A, b, rcond=None)[0]
+```
+
+### diff 記法（`diff lang="python"`）
+
+```diff lang="python" title="solve_diff.py"
+  import numpy as np
+
+  def solve(A, b):
+-     return np.linalg.inv(A.T @ A) @ A.T @ b
++     return np.linalg.lstsq(A, b, rcond=None)[0]
+```
+
+### 長い行の折り返し（`wrap=true`）と横スクロール（既定）
+
+```ts wrap=true title="wrapped.ts"
+export const longMessage = 'wrap=true を指定すると、非常に長い行でも横スクロールせずにコードブロック内で自動的に折り返して表示される。';
+```
+
+## テーブル
+
+Booktabs 風の上下罫線で組版され、`.table-wrapper` によって左右にはみ出して表示される（さらに幅が足りない場合はテーブル枠内で横スクロールする）。印刷時は改ページ後にヘッダ行（`thead`）が自動で繰り返される。
+
+| 機能 | 記法 / コンポーネント | 左右はみ出し | JavaScript 依存 | 印刷時（`@media print`） |
+| --- | --- | --- | --- | --- |
+| 傍注 | `[^1]` | なし（右余白） | 不要 | 記事末尾へ展開 |
+| 末尾脚注 | `[^fn-1]` | なし | 不要 | 記事末尾に常設 |
+| 数式 | `$...$` / `$$...$$` | `$$...$$` のみ | 不要 | ブロック内改ページ回避 |
+| コード | `` ```lang `` | あり | コピーボタンのみ | 折り返し・行単位改ページ |
+| テーブル | GFM table | あり | 不要 | `thead` 繰り返し |
+| Mermaid | `` ```mermaid `` | あり | 不要 | SVG 幅を紙面に収束 |
+| TikZ | `` ```tikz `` | あり | 不要 | SVG 幅を紙面に収束 |
+| 枠囲み | `:::box` / `<Box>` | なし | 不要 | 白地＋枠線化 |
+| YouTube 埋め込み | 単独行 URL | なし | 再生時のみ | タイトル＋URL を表示 |
+| リンクカード | 単独行 URL | なし | 不要 | URL を併記 |
+
+## 画像とキャプション
+
+単独行に配置した画像へタイトル文字列を付けると、自動で `<figure class="article-figure">` と `<figcaption>` に変換される。タイトルを省略した場合は通常の `<img>` のまま出力される。
+
+```markdown showLineNumbers=false
+![本文カラムと右余白の傍注の配置模式図](../academic-typography-sidenotes/figure-layout.png "図1: タイトル文字列を指定すると自動で figure + figcaption に変換される。")
+```
+
+![本文カラムと右余白の傍注の配置模式図](../academic-typography-sidenotes/figure-layout.png "図1: タイトル文字列を指定すると自動で figure + figcaption に変換される。")
+
+MDX では `import { Image } from 'astro:assets'` による最適化済み `<Image />` コンポーネントも利用できる。
+
+## 枠囲みボックス（tcolorbox 記法・MDX コンポーネント）
+
+枠の上辺にタイトルラベルが乗るデザインで、`.md` / `.mdx` 共通のコンテナディレクティブ（`:::directive[タイトル]` ... `:::`）と、MDX 専用の `<Box>` コンポーネントの両方に対応している。
+
+### 全ディレクティブとカラーテーマ
+
+| ディレクティブ名 | カラーテーマ | タイトル省略時の既定ラベル |
+| --- | --- | --- |
+| `box`, `default` | `default` | なし |
+| `note` | `note` | 補足 |
+| `theorem` | `theorem` | 定理 |
+| `definition` | `theorem` | 定義 |
+| `proposition` | `theorem` | 命題 |
+| `lemma` | `theorem` | 補題 |
+| `example` | `tip` | 例 |
+| `tip` | `tip` | ヒント |
+| `warning` | `warning` | 注意 |
+| `caution` | `warning` | 警告 |
+
+角括弧 `[タイトル]` には数式やインラインコードも含められる。属性形式で `title=""` を指定すると、既定ラベルを持つディレクティブでもタイトルを非表示にできる。
+
+### Markdown ディレクティブの実例
+
+````markdown showLineNumbers=false
+:::theorem[定理（$L^2$ ノルム）]
+関数 $f \in L^2(\mathbb{R})$ に対し、次を $L^2$ ノルムと呼ぶ。
+
+$$
+\|f\|_2 = \left( \int_{-\infty}^{\infty} |f(x)|^2 \, dx \right)^{1/2}
+$$
+:::
+````
+
+:::box
+タイトルを付けないシンプルな枠囲み（`:::box`）。
+:::
+
+:::note
+タイトル省略時は既定ラベル「補足」が自動付与される（`:::note`）。
+:::
+
+:::theorem[定理（$L^2$ ノルムと `norm()`）]
+関数 $f \in L^2(\mathbb{R})$ に対し、次で定まる量を $L^2$ ノルムと呼ぶ。
+
+$$
+\|f\|_2 = \left( \int_{-\infty}^{\infty} |f(x)|^2 \, dx \right)^{1/2}
+$$
+:::
+
+:::tip
+`:::tip` や `:::example` は緑系のテーマで表示される。
+:::
+
+:::warning[注意]
+`:::warning` や `:::caution` は赤系のテーマで表示される。
+:::
+
+### MDX コンポーネント（`<Box>`・`<Info>`）
+
+MDX では `Box.astro` と `Info.astro` をインポートして使える。`<Box>` の `slot="title"` を使えば複雑な見出しも渡せる。
+
+<Box variant="definition" title="定義（MDX の Box コンポーネント）">
+
+`<Box variant="definition" title="...">` のように指定する。`variant` には上のテーブルのディレクティブ名をそのまま使える。
+
+</Box>
+
+<Box variant="tip">
+  <span slot="title">カスタムスロットで `title` に <strong>JSX</strong> を渡した例</span>
+
+本文には通常の Markdown ブロックをそのまま記述できる（コンポーネントタグの内側には空行を入れる）。
+
+</Box>
+
+<Info>
+
+`<Info>` は左ボーダーのみの簡易メモボックス（`role="note"`）として使える。
+
+</Info>
+
+## 図の描画（Mermaid & TikZ）
+
+### Mermaid 図
+
+コードフェンスの言語に `mermaid` を指定すると、ビルド時に Mermaid v13 で静的 SVG へ変換される（閲覧時の JavaScript 不要・左右はみ出し対応）。
+
+````markdown showLineNumbers=false
+```mermaid
+flowchart LR
+  A["Markdown / MDX"] --> B["Sätteri"]
+  B --> C["KaTeX / Mermaid / TikZ"]
+  C --> D["静的 HTML + SVG"]
+  D --> E["Pagefind インデックス"]
+```
+````
+
+```mermaid
+flowchart LR
+  A["Markdown / MDX"] --> B["Sätteri"]
+  B --> C["KaTeX / Mermaid / TikZ"]
+  C --> D["静的 HTML + SVG"]
+  D --> E["Pagefind インデックス"]
+```
+
+### TikZ 図
+
+コードフェンスの言語に `tikz` を指定すると、`node-tikzjax` でビルド時に SVG へ変換され、結果は `.cache/tikz.json` にキャッシュされる。`\begin{tikzpicture}...\end{tikzpicture}` のみを書いてもよく（`\begin{document}` は自動補完）、`tikzcd` 環境にも対応している。
+
+````markdown showLineNumbers=false
+```tikz
+\begin{tikzpicture}[scale=1.1]
+  \draw[->, gray] (-0.3,0) -- (3.8,0) node[right] {$\mathrm{Col}(A)$};
+  \draw[->, thick, violet] (0,0) -- (2.4,0) node[below] {$A\hat{x}$};
+  \draw[->, thick] (0,0) -- (2.4,1.8) node[above] {$b$};
+  \draw[dashed, thick, red!70!black] (2.4,0) -- (2.4,1.8) node[midway, right] {$b - A\hat{x}$};
+  \draw (2.2,0) -- (2.2,0.2) -- (2.4,0.2);
+\end{tikzpicture}
+```
+````
+
+```tikz
+\begin{tikzpicture}[scale=1.1]
+  \draw[->, gray] (-0.3,0) -- (3.8,0) node[right] {$\mathrm{Col}(A)$};
+  \draw[->, thick, violet] (0,0) -- (2.4,0) node[below] {$A\hat{x}$};
+  \draw[->, thick] (0,0) -- (2.4,1.8) node[above] {$b$};
+  \draw[dashed, thick, red!70!black] (2.4,0) -- (2.4,1.8) node[midway, right] {$b - A\hat{x}$};
+  \draw (2.2,0) -- (2.2,0.2) -- (2.4,0.2);
+\end{tikzpicture}
+```
+
+## 埋め込み（YouTube ファサード & リンクカード）
+
+### YouTube 軽量埋め込み
+
+単独の行に YouTube の URL（`youtube.com/watch?v=...`、`youtu.be/...`、`shorts`、`embed`、`t=` 開始秒指定に対応）を書くと、初期表示で重い `<iframe>` を読み込まないサムネイルファサードに変換される。
+
+https://www.youtube.com/watch?v=aqz-KE-bpKQ
+
+### ビルド時リンクカード
+
+単独の行に一般の HTTP(S) URL を書くと、ビルド時に OGP 情報を取得してリンクカードを生成し、`.cache/link-cards.json` にキャッシュする。取得に失敗した場合でもビルドは落とさず、通常の外部リンクへフォールバックする。
+
+https://astro.build/
+
+## 演習問題ブロック（MDX 専用 `<ExerciseQuestion>`）
+
+シリーズ「プログラミング演習問題集」向けに用意した `<ExerciseQuestion>` コンポーネントは、問番号と配点をヘッダに表示する。内部のコードブロックやテーブルは通常本文と同じく左右にはみ出して表示される。
+
+```mdx showLineNumbers=false
+<ExerciseQuestion id="q-sample" num={1} points={5}>
+
+整数 `n` が偶数なら `True`、奇数なら `False` を返す関数 `is_even` を実装せよ。
+
+</ExerciseQuestion>
+```
+
+<ExerciseQuestion id="q-sample" num={1} points={5}>
+
+整数 `n` が偶数なら `True`、奇数なら `False` を返す関数 `is_even` を実装せよ。
+
+```python title="exercise_sample.py"
+def is_even(n: int) -> bool:
+    return n % 2 == 0
+
+assert is_even(4) is True
+assert is_even(7) is False
+```
+
+</ExerciseQuestion>
+
+## インタラクティブ組版デモ（D3.js × Pretext）
+
+MDX では、特定の記事だけに読み込まれる Astro コンポーネント＋クライアントサイド `<script>` を自由に埋め込める。ここでは [`@chenglou/pretext`](https://github.com/chenglou/pretext)（DOM リフローを起こさない高速テキスト計測・行折り返し）と [D3.js](https://d3js.org/)（力学シミュレーション・ボロノイ図）を組み合わせたジェネラティブアートを実演する。バンドルはこの記事を読み込んだページにのみ配信され、他のページには一切含まれない。
+
+核心は `prepareWithSegments()` で一度だけ文字幅を計測しておき、アニメーションの各フレームでは `layoutNextLineRange()` と `materializeLineRange()` だけを呼び出す二段階設計にある。
+
+```ts title="pretext-excerpt.ts" showLineNumbers=false
+import {
+  prepareWithSegments,
+  layoutNextLineRange,
+  materializeLineRange,
+} from '@chenglou/pretext';
+
+const prepared = prepareWithSegments(text, font);
+let cursor = { segmentIndex: 0, graphemeIndex: 0 };
+
+const range = layoutNextLineRange(prepared, availableWidth, cursor);
+if (range !== null) {
+  const line = materializeLineRange(prepared, range);
+  ctx.fillText(line.text, x0, rowY);
+  cursor = range.end;
+}
+```
+
+<PretextGenerativeArt />
+
+## サイト全体の自動機能
+
+記事の Markdown に特別な記述をしなくても、ビルド時・閲覧時に以下の機能が自動で有効になる。
+
+- **OGP 画像の自動生成**: `src/lib/og.ts` により、記事タイトル入りの `1200×630` PNG（`/og/posts/<slug>.png` 等）をビルド時に自動生成する（BudouX による自然な日本語折り返し・ローカル＋サブセットキャッシュ対応）。
+- **静的全文検索（Pagefind）**: ヘッダの虫眼鏡ボタンまたは `Ctrl/Cmd + K` で検索モーダルが開く。`Enter` で入力欄から結果リストへフォーカスを移し、`↑` / `↓` または `j` / `k` で選択できる。下書き・KaTeX 重複 HTML・傍注クローンは自動除外される。
+- **印刷用 CSS（`@media print`）**: ナビゲーション・目次・コメント・コピーボタン等を非表示にし、傍注を記事末尾へ展開、コードブロックの折り返し・改ページ、テーブルの `thead` 繰り返し、リンクカード／YouTube 埋め込みの URL 表示を自動適用する。
+- **配信物・コメント**: Atom 1.0 フィード（`/atom.xml`）、サイトマップ（`/sitemap-index.xml`）、GitHub Discussions（giscus）による遅延読み込みコメント欄（`src/config.ts` で設定）。
+
+[^1]: 本サイトの Markdown / MDX パイプラインは Astro 7 + Sätteri 上のカスタムプラグイン（`src/plugins/satteri-*.ts`）で構成されている。
+[^2]: 傍注にもインライン数式 $e^{i\pi} + 1 = 0$ を書ける。ビルド時に KaTeX 描画後の HTML を複製するため、JavaScript が無効でもそのまま読める。
+[^3]: これは傍注の複数段落の例（1 段落目）。
+
+    2 段落目も `.sidenote-block` として整形され、右余白内で読みやすく改行される。
+[^fn-1]: 下書き記事（`draft: true`）は `npm run dev` では閲覧でき、本番ビルドや Pagefind インデックスからは自動的に除外される。
+[^fn-2]: 傍注（`1, 2, ...`）と末尾脚注（`†1, †2, ...`）は独立した連番で採番されるため、同じ記事の中で自然に併用できる。

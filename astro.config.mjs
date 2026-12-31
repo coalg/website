@@ -16,6 +16,14 @@ import { satteriSidenotes } from './src/plugins/satteri-sidenotes.ts';
 import { satteriTcolorbox } from './src/plugins/satteri-tcolorbox.ts';
 import { satteriTikz } from './src/plugins/satteri-tikz.ts';
 
+const nickelGrammar = {
+  ...JSON.parse(
+    fs.readFileSync(new URL('./src/grammars/nickel.tmLanguage.json', import.meta.url), 'utf-8')
+  ),
+  name: 'nickel',
+  aliases: ['ncl'],
+};
+
 export default defineConfig({
   site: SITE.url,
   output: 'static',
@@ -28,6 +36,9 @@ export default defineConfig({
       themes: ['github-light'],
       useStyleReset: false,
       emitExternalStylesheet: false,
+      shiki: {
+        langs: [nickelGrammar],
+      },
       plugins: [pluginLineNumbers()],
       defaultProps: {
         wrap: false,

@@ -1,0 +1,36 @@
+<figure class="pretext-art-figure" data-pretext-art data-pagefind-ignore="all">
+  <div class="pretext-art-stage">
+    <canvas
+      class="pretext-art-canvas"
+      aria-label="D3.js と Pretext によるインタラクティブな組版ジェネラティブアート"
+    ></canvas>
+    <noscript>
+      <p class="notice-box">
+        このインタラクティブデモの表示には JavaScript が必要です。
+      </p>
+    </noscript>
+  </div>
+  <div class="pretext-art-controls" role="toolbar" aria-label="ジェネラティブアート操作">
+    <div class="pretext-art-buttons">
+      <button type="button" class="pretext-art-btn" data-action="toggle" aria-pressed="true">
+        一時停止
+      </button>
+      <button type="button" class="pretext-art-btn" data-action="reseed">
+        再生成
+      </button>
+      <button type="button" class="pretext-art-btn" data-action="mesh" aria-pressed="true">
+        メッシュ表示
+      </button>
+    </div>
+    <span class="pretext-art-metrics" data-role="metrics" aria-live="off">
+      Pretext: —
+    </span>
+  </div>
+  <figcaption>
+    図2: D3.js の力学シミュレーションとボロノイ図が円形の空白を動かし、<code>@chenglou/pretext</code> が DOM リフローなしで毎フレーム日本語・欧文の混植テキストを回り込み組版している。キャンバス上でポインタを動かすと新しい空白が開く。
+  </figcaption>
+</figure>
+
+<script>
+  import '../scripts/pretext-generative-art';
+</script>
