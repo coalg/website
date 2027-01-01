@@ -7,7 +7,7 @@
   </style>
   <rect width="880" height="415" fill="#ffffff" rx="4"/>
 <text x="20" y="26" font-size="16" font-weight="800" fill="#0f172a">地価資本化（Tiebout効果）の検証：CS-DID の見かけの差 vs SDID のゼロ収束</text>
-<text x="20" y="45" font-size="11.5" fill="#475569">国交省 L02-25（21,431地点）Repeat-Parcel 指数。事前トレンドを合成制御で均す SDID（緑菱形）では全政策が 0% 近傍へ収束。</text>
+<text x="20" y="45" font-size="11.5" fill="#475569">国交省 L02-25（21,431地点）。ごみ有料化は最大14年・医療費3政策は1〜2年短期。SDID（緑菱形）に加えDR-CS-DIDでもゼロ追認。</text>
 <circle cx="248" cy="63" r="5" fill="#be123c"/>
 <text x="259" y="67" font-size="11" fill="#334155">CS-DID（事前トレンド差を含む見かけの推定値）</text>
 <rect x="520" y="58" width="9" height="9" fill="#059669" transform="rotate(45 524.5 62.5)"/>
