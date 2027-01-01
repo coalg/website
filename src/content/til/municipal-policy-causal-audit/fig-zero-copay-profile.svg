@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" role="img" aria-label="窓口負担ゼロ化導入群と対照群の自治体構造差と年次推移">
+  <title>窓口負担ゼロ化導入群と対照群の自治体構造差と年次推移</title>
+  <style>text { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Meiryo', sans-serif; }</style>
+  <rect width="920" height="620" fill="#ffffff" rx="4"/>
+<text x="20" y="26" font-size="16" font-weight="800" fill="#0f172a">実データ検証：窓口負担ゼロ化「導入群 (n=111)」と「対照群 (n=466)」の自治体構造差</text>
+<text x="20" y="45" font-size="11.5" fill="#475569">導入群は都市近郊ではなく、鳥取県(18)・北海道(12)・長野(12)等の小規模・地方自治体が中心。一方、対照群は大阪(43)・福岡(40)・千葉(35)等の都市部が多い。</text>
+<rect x="20" y="56" width="12" height="10" rx="2" fill="#be123c"/>
+<text x="37" y="65" font-size="11" font-weight="700" fill="#334155">窓口負担ゼロ化 導入群（n=111・FY2023–24）</text>
+<rect x="295" y="56" width="12" height="10" rx="2" fill="#2563eb"/>
+<text x="312" y="65" font-size="11" font-weight="700" fill="#334155">未導入 対照群（n=466・窓口負担を継続）</text>
+<rect x="20" y="76" width="884" height="218" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="34" y="98" font-size="13" font-weight="700" fill="#0f172a">(a) 処置前（2022年）の自治体属性の比較 — 導入群のほうが圧倒的に小規模・地方・高齢化先行</text>
+<text x="175" y="129.8" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="end">人口（中央値）</text>
+<rect x="185" y="115.0" width="91.0" height="11.8" rx="2.5" fill="#be123c"/>
+<rect x="185" y="128.8" width="228.8" height="11.8" rx="2.5" fill="#2563eb"/>
+<text x="281.0" y="125.8" font-size="10" font-weight="700" fill="#be123c">1.9万人</text>
+<text x="418.8" y="139.6" font-size="10" font-weight="700" fill="#1d4ed8">4.7万人</text>
+<text x="530" y="129.8" font-size="9.5" fill="#64748b" text-anchor="end">p=5.5e-6</text>
+<text x="175" y="163.4" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="end">財政力指数（中央値）</text>
+<rect x="185" y="148.6" width="175.3" height="11.8" rx="2.5" fill="#be123c"/>
+<rect x="185" y="162.4" width="226.3" height="11.8" rx="2.5" fill="#2563eb"/>
+<text x="365.3" y="159.4" font-size="10" font-weight="700" fill="#be123c">0.43</text>
+<text x="416.3" y="173.2" font-size="10" font-weight="700" fill="#1d4ed8">0.56</text>
+<text x="530" y="163.4" font-size="9.5" fill="#64748b" text-anchor="end">p=1.4e-5</text>
+<text x="175" y="197.0" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="end">市・特別区の割合</text>
+<rect x="185" y="182.2" width="162.3" height="11.8" rx="2.5" fill="#be123c"/>
+<rect x="185" y="196.0" width="229.0" height="11.8" rx="2.5" fill="#2563eb"/>
+<text x="352.3" y="193.0" font-size="10" font-weight="700" fill="#be123c">45.9%</text>
+<text x="419.0" y="206.8" font-size="10" font-weight="700" fill="#1d4ed8">64.8%</text>
+<text x="530" y="197.0" font-size="9.5" fill="#64748b" text-anchor="end">p=2.5e-4</text>
+<text x="175" y="230.6" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="end">三大都市圏の割合</text>
+<rect x="185" y="215.8" width="119.4" height="11.8" rx="2.5" fill="#be123c"/>
+<rect x="185" y="229.6" width="214.7" height="11.8" rx="2.5" fill="#2563eb"/>
+<text x="309.4" y="226.6" font-size="10" font-weight="700" fill="#be123c">18.0%</text>
+<text x="404.7" y="240.4" font-size="10" font-weight="700" fill="#1d4ed8">32.4%</text>
+<text x="530" y="230.6" font-size="9.5" fill="#64748b" text-anchor="end">p=0.0029</text>
+<text x="175" y="264.2" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="end">75歳以上人口比率</text>
+<rect x="185" y="249.4" width="217.2" height="11.8" rx="2.5" fill="#be123c"/>
+<rect x="185" y="263.2" width="196.0" height="11.8" rx="2.5" fill="#2563eb"/>
+<text x="407.2" y="260.2" font-size="10" font-weight="700" fill="#be123c">19.7%</text>
+<text x="386.0" y="274.0" font-size="10" font-weight="700" fill="#1d4ed8">17.7%</text>
+<text x="530" y="264.2" font-size="9.5" fill="#64748b" text-anchor="end">p=8.0e-4</text>
+<rect x="552" y="108" width="336" height="172" fill="#f8fafc" stroke="#e2e8f0" rx="5"/>
+<text x="566" y="128" font-size="11.5" font-weight="700" fill="#0f172a">自治体数の上位都道府県（構成の偏り）</text>
+<text x="566" y="149" font-size="10.5" font-weight="700" fill="#be123c">導入群 (n=111) 上位：</text>
+<text x="566" y="166" font-size="10.5" fill="#334155">鳥取 18 (16.2%)・北海道 12・長野 12・徳島 7</text>
+<text x="566" y="182" font-size="10.5" fill="#334155">静岡 6・千葉 5・新潟 5・宮崎 5 …</text>
+<line x1="566" y1="195" x2="874" y2="195" stroke="#e2e8f0"/>
+<text x="566" y="214" font-size="10.5" font-weight="700" fill="#1d4ed8">対照群 (n=466) 上位：</text>
+<text x="566" y="231" font-size="10.5" fill="#334155">長野 54・大阪 43 (9.2%)・北海道 41・福岡 40</text>
+<text x="566" y="247" font-size="10.5" fill="#334155">千葉 35・茨城 31・奈良 24・東京 22 …</text>
+<text x="566" y="269" font-size="9.5" fill="#64748b">※大阪府(43)や福岡県(40)など府県制度で一部負担を残す都市部が対照群に集中</text>
+<rect x="20" y="306" width="436" height="298" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="34" y="327" font-size="13" font-weight="700" fill="#0f172a">(b) 75歳以上高齢者人口の推移（2015年＝0%）</text>
+<text x="34" y="344" font-size="10.5" fill="#64748b">都市部が多い対照群で団塊世代が75歳急増 → 導入群は相対的にマイナス</text>
+<line x1="76.0" y1="559.6" x2="432.0" y2="559.6" stroke="#eef2f7" stroke-width="1"/>
+<text x="69.0" y="563.1" font-size="10" fill="#64748b" text-anchor="end">-5%</text>
+<line x1="76.0" y1="527.4" x2="432.0" y2="527.4" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="69.0" y="530.9" font-size="10" fill="#64748b" text-anchor="end">+0%</text>
+<line x1="76.0" y1="495.2" x2="432.0" y2="495.2" stroke="#eef2f7" stroke-width="1"/>
+<text x="69.0" y="498.7" font-size="10" fill="#64748b" text-anchor="end">+5%</text>
+<line x1="76.0" y1="463.0" x2="432.0" y2="463.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="69.0" y="466.5" font-size="10" fill="#64748b" text-anchor="end">+10%</text>
+<line x1="76.0" y1="430.8" x2="432.0" y2="430.8" stroke="#eef2f7" stroke-width="1"/>
+<text x="69.0" y="434.3" font-size="10" fill="#64748b" text-anchor="end">+15%</text>
+<line x1="76.0" y1="398.6" x2="432.0" y2="398.6" stroke="#eef2f7" stroke-width="1"/>
+<text x="69.0" y="402.1" font-size="10" fill="#64748b" text-anchor="end">+20%</text>
+<line x1="76.0" y1="366.4" x2="432.0" y2="366.4" stroke="#eef2f7" stroke-width="1"/>
+<text x="69.0" y="369.9" font-size="10" fill="#64748b" text-anchor="end">+25%</text>
+<rect x="357.8" y="360.0" width="74.2" height="206.0" fill="#f1f5f9" opacity="0.75"/>
+<line x1="357.8" y1="360.0" x2="357.8" y2="566.0" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="361.8" y="372.0" font-size="9" font-weight="700" fill="#475569">導入期</text>
+<path d="M76.0,554.4 L105.7,543.0 L135.3,527.4 L165.0,507.8 L194.7,492.3 L224.3,478.0 L254.0,465.7 L283.7,464.6 L313.3,458.8 L343.0,437.3 L372.7,415.6 L402.3,395.3 L432.0,382.4" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="76.0" cy="554.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="105.7" cy="543.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="135.3" cy="527.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="165.0" cy="507.8" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="194.7" cy="492.3" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="224.3" cy="478.0" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="254.0" cy="465.7" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="283.7" cy="464.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="313.3" cy="458.8" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="343.0" cy="437.3" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="372.7" cy="415.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="402.3" cy="395.3" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="432.0" cy="382.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<path d="M76.0,541.3 L105.7,536.0 L135.3,527.4 L165.0,516.7 L194.7,510.2 L224.3,502.6 L254.0,498.3 L283.7,503.0 L313.3,503.9 L343.0,488.6 L372.7,472.5 L402.3,456.4 L432.0,447.2" fill="none" stroke="#be123c" stroke-width="2.4"/>
+<circle cx="76.0" cy="541.3" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="105.7" cy="536.0" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="135.3" cy="527.4" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="165.0" cy="516.7" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="194.7" cy="510.2" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="224.3" cy="502.6" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="254.0" cy="498.3" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="283.7" cy="503.0" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="313.3" cy="503.9" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="343.0" cy="488.6" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="372.7" cy="472.5" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="402.3" cy="456.4" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="432.0" cy="447.2" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<text x="259.9" y="455.7" font-size="10.5" font-weight="700" fill="#1d4ed8">対照群（都市部多） (+22.5%)</text>
+<text x="248.1" y="514.3" font-size="10.5" font-weight="700" fill="#be123c">導入群（地方多） (+12.5%)</text>
+<text x="76.0" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2013</text>
+<text x="135.3" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2015</text>
+<text x="194.7" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2017</text>
+<text x="254.0" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2019</text>
+<text x="313.3" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2021</text>
+<text x="372.7" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2023</text>
+<text x="432.0" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2025</text>
+<line x1="76.0" y1="360.0" x2="76.0" y2="566.0" stroke="#94a3b8"/>
+<line x1="76.0" y1="566.0" x2="432.0" y2="566.0" stroke="#94a3b8"/>
+<text x="35" y="463.0" font-size="10" fill="#64748b" text-anchor="middle" transform="rotate(-90 35 463.0)">2015年比 (%)</text>
+<rect x="468" y="306" width="436" height="298" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
+<text x="482" y="327" font-size="13" font-weight="700" fill="#0f172a">(c) 住宅地地価の推移（2015年＝0%）</text>
+<text x="482" y="344" font-size="10.5" fill="#64748b">対照群は2022年以降に都市部地価が反発、導入群は地方下落が継続</text>
+<line x1="524.0" y1="543.1" x2="880.0" y2="543.1" stroke="#eef2f7" stroke-width="1"/>
+<text x="517.0" y="546.6" font-size="10" fill="#64748b" text-anchor="end">-10%</text>
+<line x1="524.0" y1="485.9" x2="880.0" y2="485.9" stroke="#eef2f7" stroke-width="1"/>
+<text x="517.0" y="489.4" font-size="10" fill="#64748b" text-anchor="end">-5%</text>
+<line x1="524.0" y1="428.7" x2="880.0" y2="428.7" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="517.0" y="432.2" font-size="10" fill="#64748b" text-anchor="end">+0%</text>
+<line x1="524.0" y1="371.4" x2="880.0" y2="371.4" stroke="#eef2f7" stroke-width="1"/>
+<text x="517.0" y="374.9" font-size="10" fill="#64748b" text-anchor="end">+5%</text>
+<rect x="805.8" y="360.0" width="74.2" height="206.0" fill="#f1f5f9" opacity="0.75"/>
+<line x1="805.8" y1="360.0" x2="805.8" y2="566.0" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="809.8" y="372.0" font-size="9" font-weight="700" fill="#475569">導入期</text>
+<path d="M524.0,398.8 L553.7,414.9 L583.3,428.7 L613.0,440.2 L642.7,449.6 L672.3,456.4 L702.0,460.1 L731.7,469.1 L761.3,474.6 L791.0,474.2 L820.7,468.9 L850.3,462.7 L880.0,455.1" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<circle cx="524.0" cy="398.8" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="553.7" cy="414.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="583.3" cy="428.7" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="613.0" cy="440.2" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="642.7" cy="449.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="672.3" cy="456.4" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="702.0" cy="460.1" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="731.7" cy="469.1" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="761.3" cy="474.6" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="791.0" cy="474.2" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="820.7" cy="468.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="850.3" cy="462.7" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="880.0" cy="455.1" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<path d="M524.0,383.8 L553.7,407.4 L583.3,428.7 L613.0,446.2 L642.7,462.3 L672.3,476.1 L702.0,488.5 L731.7,505.5 L761.3,519.8 L791.0,529.7 L820.7,536.4 L850.3,541.7 L880.0,546.9" fill="none" stroke="#be123c" stroke-width="2.4"/>
+<circle cx="524.0" cy="383.8" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="553.7" cy="407.4" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="583.3" cy="428.7" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="613.0" cy="446.2" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="642.7" cy="462.3" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="672.3" cy="476.1" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="702.0" cy="488.5" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="731.7" cy="505.5" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="761.3" cy="519.8" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="791.0" cy="529.7" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="820.7" cy="536.4" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="850.3" cy="541.7" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="880.0" cy="546.9" r="3.2" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+<text x="707.9" y="450.1" font-size="10.5" font-weight="700" fill="#1d4ed8">対照群（都市部反発） (-2.3%)</text>
+<text x="696.1" y="504.5" font-size="10.5" font-weight="700" fill="#be123c">導入群（地方下落） (-10.3%)</text>
+<text x="524.0" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2013</text>
+<text x="583.3" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2015</text>
+<text x="642.7" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2017</text>
+<text x="702.0" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2019</text>
+<text x="761.3" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2021</text>
+<text x="820.7" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2023</text>
+<text x="880.0" y="581.0" font-size="10" fill="#475569" text-anchor="middle">2025</text>
+<line x1="524.0" y1="360.0" x2="524.0" y2="566.0" stroke="#94a3b8"/>
+<line x1="524.0" y1="566.0" x2="880.0" y2="566.0" stroke="#94a3b8"/>
+<text x="483" y="463.0" font-size="10" fill="#64748b" text-anchor="middle" transform="rotate(-90 483 463.0)">2015年比 (%)</text>
+</svg>

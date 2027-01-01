@@ -15,7 +15,7 @@ export interface OgImageOptions {
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const TEMPLATE_VERSION = 'v1';
+const TEMPLATE_VERSION = 'v2';
 
 const CACHE_DIR = join(process.cwd(), '.cache', 'og-images');
 const FONT_CACHE_DIR = join(process.cwd(), '.cache', 'og-fonts');
@@ -356,7 +356,7 @@ export async function renderOgImage(options: OgImageOptions): Promise<Buffer> {
         height: `${HEIGHT}px`,
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: '#fefefe',
+        backgroundColor: '#ffffff',
         fontFamily: 'Libertinus Sans, Noto Sans JP',
       },
       children: [

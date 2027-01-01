@@ -16,7 +16,7 @@ async function loadMermaid(): Promise<MermaidApi> {
         securityLevel: 'strict',
         theme: 'base',
         themeVariables: {
-          background: '#fefefe',
+          background: '#ffffff',
           primaryColor: '#f5effa',
           primaryTextColor: '#1c1c1c',
           nodeTextColor: '#1c1c1c',
@@ -24,7 +24,7 @@ async function loadMermaid(): Promise<MermaidApi> {
           primaryBorderColor: '#5b2c82',
           lineColor: '#57575e',
           secondaryColor: '#f7f7f8',
-          tertiaryColor: '#fefefe',
+          tertiaryColor: '#ffffff',
           fontFamily: "'Libertinus Sans', 'Noto Sans JP', sans-serif",
           fontSize: '15px',
         },

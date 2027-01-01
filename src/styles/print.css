@@ -128,11 +128,14 @@
   .article-prose > .mermaid-diagram,
   .article-prose > .tikz-diagram,
   .article-prose > .pretext-art-figure,
+  .article-prose > .article-figure,
+  .article-prose > p:has(> img[src$='.svg']:only-child),
   .exercise-question-body > .expressive-code,
   .exercise-question-body > .table-wrapper,
   .exercise-question-body > .katex-display,
   .exercise-question-body > .mermaid-diagram,
-  .exercise-question-body > .tikz-diagram {
+  .exercise-question-body > .tikz-diagram,
+  .exercise-question-body > .article-figure {
     width: 100%;
     max-width: 100%;
     margin-left: 0;

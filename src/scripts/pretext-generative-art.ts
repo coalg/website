@@ -284,7 +284,7 @@ function initPretextArt(root: HTMLElement): void {
 
   const renderFrame = () => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#fefefe';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
     const orbs = nodes.filter((n) => n.isOrb);
