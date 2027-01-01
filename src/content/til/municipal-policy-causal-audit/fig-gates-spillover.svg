@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350" role="img" aria-label="反証ゲートG1-G6と空間スピルオーバー監査">
-  <title>反証ゲートG1-G6と空間スピルオーバー監査</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350" role="img" aria-label="妥当性検定G1-G6の不通過件数と隣接自治体への波及効果">
+  <title>妥当性検定G1-G6の不通過件数と隣接自治体への波及効果</title>
   <style>
     text { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Meiryo', sans-serif; }
     .mono { font-family: 'Libertinus Mono', ui-monospace, 'Cascadia Mono', monospace; }
   </style>
   <rect width="920" height="350" fill="#ffffff" rx="4"/>
-<text x="20" y="26" font-size="16" font-weight="800" fill="#0f172a">反証ゲート G1–G6 による偽陽性遮断と空間スピルオーバー監査</text>
-<text x="20" y="45" font-size="11.5" fill="#475569">左：単純有意 (p&lt;0.05) 94件のうち各関門が遮断した件数（最終採択は6セルのみ）。右：直接効果 vs 隣接未導入自治体への転嫁。</text>
+<text x="20" y="26" font-size="16" font-weight="800" fill="#0f172a">妥当性検定 G1–G6 の不通過件数と隣接自治体への波及効果</text>
+<text x="20" y="45" font-size="11.5" fill="#475569">左：名目上の有意 (p&lt;0.05) 94通りのうち各項目で不通過となった件数（全通過は6通り）。右：直接効果と隣接波及効果。</text>
 <rect x="20" y="58" width="436" height="278" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
-<text x="34" y="80" font-size="13" font-weight="700" fill="#0f172a">(a) 単純有意 94 件を遮断した反証ゲート内訳</text>
-<text x="184" y="114.8" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G4: 負の対照群 (高齢者等)</text>
+<text x="34" y="80" font-size="13" font-weight="700" fill="#0f172a">(a) 名目上の有意 94 通りの項目別不通過件数</text>
+<text x="184" y="114.8" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G4: プラセボ・アウトカム</text>
 <rect x="192" y="99.0" width="210" height="23.7" rx="4" fill="#f1f5f9"/>
 <rect x="192" y="99.0" width="140.7" height="23.7" rx="4" fill="#7c3aed"/>
 <text x="338.7" y="114.8" font-size="11" font-weight="700" fill="#0f172a">63件</text>
-<text x="184" y="148.5" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G6: 多重検定 (BH FDR)</text>
+<text x="184" y="148.5" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G6: 多重検定調整 (BH FDR)</text>
 <rect x="192" y="132.7" width="210" height="23.7" rx="4" fill="#f1f5f9"/>
 <rect x="192" y="132.7" width="116.2" height="23.7" rx="4" fill="#be123c"/>
 <text x="314.2" y="148.5" font-size="11" font-weight="700" fill="#0f172a">52件</text>
-<text x="184" y="182.2" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G3: 空間プラセボ順列</text>
+<text x="184" y="182.2" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G3: 置換検定 (順列150回)</text>
 <rect x="192" y="166.3" width="210" height="23.7" rx="4" fill="#f1f5f9"/>
 <rect x="192" y="166.3" width="98.3" height="23.7" rx="4" fill="#e11d48"/>
 <text x="296.3" y="182.2" font-size="11" font-weight="700" fill="#0f172a">44件</text>
@@ -26,15 +26,15 @@
 <rect x="192" y="200.0" width="210" height="23.7" rx="4" fill="#f1f5f9"/>
 <rect x="192" y="200.0" width="84.9" height="23.7" rx="4" fill="#f43f5e"/>
 <text x="282.9" y="215.8" font-size="11" font-weight="700" fill="#0f172a">38件</text>
-<text x="184" y="249.5" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G2: 偽処置時点 (-2年)</text>
+<text x="184" y="249.5" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G2: 時間方向プラセボ (-3年)</text>
 <rect x="192" y="233.7" width="210" height="23.7" rx="4" fill="#f1f5f9"/>
 <rect x="192" y="233.7" width="80.4" height="23.7" rx="4" fill="#fb7185"/>
 <text x="278.4" y="249.5" font-size="11" font-weight="700" fill="#0f172a">36件</text>
-<text x="184" y="283.2" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G5: 手法頑健性 (SDID等)</text>
+<text x="184" y="283.2" font-size="11" font-weight="600" fill="#1e293b" text-anchor="end">G5: 代替推定・外れ値頑健性</text>
 <rect x="192" y="267.3" width="210" height="23.7" rx="4" fill="#f1f5f9"/>
 <rect x="192" y="267.3" width="44.7" height="23.7" rx="4" fill="#fda4af"/>
 <text x="242.7" y="283.2" font-size="11" font-weight="700" fill="#0f172a">20件</text>
-<text x="297.0" y="322" font-size="10.5" fill="#64748b" text-anchor="middle">遮断した偽陽性件数（重複あり / 全94件中）</text>
+<text x="297.0" y="322" font-size="10.5" fill="#64748b" text-anchor="middle">不通過件数（重複あり / 名目上有意94通り中）</text>
 <rect x="468" y="58" width="436" height="278" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
 <text x="482" y="80" font-size="13" font-weight="700" fill="#0f172a">(b) 直接効果 vs 隣接未導入スピルオーバー</text>
 <rect x="655" y="89" width="10" height="8" rx="2" fill="#0f172a"/>
@@ -57,7 +57,7 @@
 <text x="618" y="154.5" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">有料化｜手数料 (百円)</text>
 <rect x="702.7" y="141.0" width="155.5" height="10.5" rx="2" fill="#0f172a"/>
 <rect x="702.7" y="153.5" width="7.7" height="10.5" rx="2" fill="#0284c7"/>
-<text x="618" y="186.5" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">有料化｜財政基金 (%)</text>
+<text x="618" y="186.5" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">有料化｜基金残高 (%)</text>
 <rect x="702.7" y="173.0" width="149.1" height="10.5" rx="2" fill="#0f172a"/>
 <rect x="702.7" y="185.5" width="101.9" height="10.5" rx="2" fill="#0284c7"/>
 <text x="618" y="218.5" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">18歳拡大｜転入超過率</text>
@@ -69,5 +69,5 @@
 <text x="618" y="282.5" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">窓口ゼロ｜住宅地価 (%)</text>
 <rect x="664.2" y="269.0" width="38.5" height="10.5" rx="2" fill="#0f172a"/>
 <rect x="702.7" y="281.5" width="2.0" height="10.5" rx="2" fill="#0284c7"/>
-<text x="755.0" y="328" font-size="10" fill="#64748b" text-anchor="middle">逆符号のゼロサム転嫁（越境不法投棄・人口奪い合い）なし</text>
+<text x="755.0" y="328" font-size="10" fill="#64748b" text-anchor="middle">逆符号の負の波及（越境不法投棄・人口の奪い合い）なし</text>
 </svg>

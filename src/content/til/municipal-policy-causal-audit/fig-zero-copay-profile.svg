@@ -10,7 +10,7 @@
 <rect x="295" y="56" width="12" height="10" rx="2" fill="#2563eb"/>
 <text x="312" y="65" font-size="11" font-weight="700" fill="#334155">未導入 対照群（n=466・窓口負担を継続）</text>
 <rect x="20" y="76" width="884" height="218" fill="#ffffff" stroke="#e2e8f0" rx="6"/>
-<text x="34" y="98" font-size="13" font-weight="700" fill="#0f172a">(a) 処置前（2022年）の自治体属性の比較 — 導入群のほうが圧倒的に小規模・地方・高齢化先行</text>
+<text x="34" y="98" font-size="13" font-weight="700" fill="#0f172a">(a) 処置前（2022年）の自治体属性の比較 — 導入群は小規模・地方・高齢化先行の傾向</text>
 <text x="175" y="129.8" font-size="11.5" font-weight="600" fill="#1e293b" text-anchor="end">人口（中央値）</text>
 <rect x="185" y="115.0" width="91.0" height="11.8" rx="2.5" fill="#be123c"/>
 <rect x="185" y="128.8" width="228.8" height="11.8" rx="2.5" fill="#2563eb"/>

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" role="img" aria-label="家庭ごみ有料化のイベントスタディ（堅牢な直接効果と交絡により棄却された財政指標）">
-  <title>家庭ごみ有料化のイベントスタディ（堅牢な直接効果と交絡により棄却された財政指標）</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" role="img" aria-label="家庭ごみ有料化のイベントスタディ（頑健性が確認された直接効果と交絡により除外した財政指標）">
+  <title>家庭ごみ有料化のイベントスタディ（頑健性が確認された直接効果と交絡により除外した財政指標）</title>
   <style>text { font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Meiryo', sans-serif; }</style>
   <rect width="920" height="620" fill="#ffffff" rx="4"/>
-<text x="20" y="26" font-size="16" font-weight="800" fill="#0f172a">家庭ごみ有料化（PAYT）のイベントスタディ：堅牢な直接効果（緑）vs 交絡により棄却（橙）</text>
+<text x="20" y="26" font-size="16" font-weight="800" fill="#0f172a">家庭ごみ有料化（PAYT）のイベントスタディ：頑健な直接効果（緑）vs 交絡により除外（橙）</text>
 <text x="20" y="45" font-size="11.5" fill="#475569">上段の直接効果2項目は県クラスターSE・県内FEでも堅牢。下段の財政2項目は円/人ベースの会計恒等式と県内FEの精査により交絡を検知。</text>
 <rect x="20.0" y="58.0" width="436.0" height="272.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
 <text x="34.0" y="79.0" font-size="13.2" font-weight="700" fill="#0f172a">(a) 生活系ごみ排出量 (log %)</text>
 <text x="34.0" y="96.0" font-size="10.2" fill="#64748b">S0 | -4.05% (県p=0.0016) · 県内FE -4.64% (p=0.0005)</text>
 <rect x="339.6" y="67.0" width="104.4" height="19" rx="9.5" fill="#ecfdf5"/>
-<text x="391.8" y="80.0" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">採択（堅牢）</text>
+<text x="391.8" y="80.0" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">頑健性を確認</text>
 <line x1="76.0" y1="292.0" x2="438.0" y2="292.0" stroke="#eef2f7" stroke-width="1"/>
 <text x="69.0" y="295.5" font-size="10" fill="#64748b" text-anchor="end">-9.9</text>
 <line x1="76.0" y1="247.0" x2="438.0" y2="247.0" stroke="#eef2f7" stroke-width="1"/>
@@ -62,7 +62,7 @@
 <text x="482.0" y="79.0" font-size="13.2" font-weight="700" fill="#0f172a">(b) ごみ処理手数料収入 (円/人)</text>
 <text x="482.0" y="96.0" font-size="10.2" fill="#64748b">S3 (δ=1) | +1,115円/人 (県p=5.6e-7) · 県内FE +1,025円</text>
 <rect x="787.6" y="67.0" width="104.4" height="19" rx="9.5" fill="#ecfdf5"/>
-<text x="839.8" y="80.0" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">採択（堅牢）</text>
+<text x="839.8" y="80.0" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">頑健性を確認</text>
 <line x1="524.0" y1="292.0" x2="886.0" y2="292.0" stroke="#eef2f7" stroke-width="1"/>
 <text x="517.0" y="295.5" font-size="10" fill="#64748b" text-anchor="end">-668</text>
 <line x1="524.0" y1="247.0" x2="886.0" y2="247.0" stroke="#eef2f7" stroke-width="1"/>
@@ -112,10 +112,10 @@
 <text x="705.0" y="323.0" font-size="10" fill="#64748b" text-anchor="middle">導入からの相対年数 (Event Time e)</text>
 <text x="483.0" y="202.0" font-size="10" fill="#64748b" text-anchor="middle" transform="rotate(-90 483.0 202.0)">ATT (円/人)</text>
 <rect x="20.0" y="342.0" width="436.0" height="272.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
-<text x="34.0" y="363.0" font-size="13.2" font-weight="700" fill="#0f172a">(c) 積立金現在高 (log %) — 実額・県内FEで消失</text>
+<text x="34.0" y="363.0" font-size="13.2" font-weight="700" fill="#0f172a">(c) 基金残高 (log %) — 実額・県内FEで減衰</text>
 <text x="34.0" y="380.0" font-size="10.2" fill="#64748b">対数 +10.8% → 実額 -1,776円(p=0.89) / 県内FE +5.5%(p=0.41)</text>
 <rect x="339.6" y="351.0" width="104.4" height="19" rx="9.5" fill="#fffbeb"/>
-<text x="391.8" y="364.0" font-size="9.2" font-weight="700" fill="#b45309" text-anchor="middle">交絡により棄却</text>
+<text x="391.8" y="364.0" font-size="9.2" font-weight="700" fill="#b45309" text-anchor="middle">交絡により除外</text>
 <line x1="76.0" y1="576.0" x2="438.0" y2="576.0" stroke="#eef2f7" stroke-width="1"/>
 <text x="69.0" y="579.5" font-size="10" fill="#64748b" text-anchor="end">-10</text>
 <line x1="76.0" y1="531.0" x2="438.0" y2="531.0" stroke="#eef2f7" stroke-width="1"/>
@@ -165,10 +165,10 @@
 <text x="257.0" y="607.0" font-size="10" fill="#64748b" text-anchor="middle">導入からの相対年数 (Event Time e)</text>
 <text x="35.0" y="486.0" font-size="10" fill="#64748b" text-anchor="middle" transform="rotate(-90 35.0 486.0)">ATT (%)</text>
 <rect x="468.0" y="342.0" width="436.0" height="272.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
-<text x="482.0" y="363.0" font-size="13.2" font-weight="700" fill="#0f172a">(d) 民生費シェア (pp) — 収支オーダー超過・交絡</text>
+<text x="482.0" y="363.0" font-size="13.2" font-weight="700" fill="#0f172a">(d) 民生費構成比 (pp) — 分母効果・収支不整合</text>
 <text x="482.0" y="380.0" font-size="10.2" fill="#64748b">実額 +6,526円(手数料の5.9倍) / DR +0.68pp(p=0.16) / SDID +0.40pp</text>
 <rect x="787.6" y="351.0" width="104.4" height="19" rx="9.5" fill="#fffbeb"/>
-<text x="839.8" y="364.0" font-size="9.2" font-weight="700" fill="#b45309" text-anchor="middle">交絡により棄却</text>
+<text x="839.8" y="364.0" font-size="9.2" font-weight="700" fill="#b45309" text-anchor="middle">交絡により除外</text>
 <line x1="524.0" y1="576.0" x2="886.0" y2="576.0" stroke="#eef2f7" stroke-width="1"/>
 <text x="517.0" y="579.5" font-size="10" fill="#64748b" text-anchor="end">-1.9</text>
 <line x1="524.0" y1="531.0" x2="886.0" y2="531.0" stroke="#eef2f7" stroke-width="1"/>
