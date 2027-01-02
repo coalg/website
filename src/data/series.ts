@@ -2,6 +2,7 @@ export interface SeriesDefinition {
   readonly title: string;
   readonly description: string;
   readonly sourceUrl?: string;
+  readonly standalone?: boolean;
 }
 
 /**
@@ -18,6 +19,12 @@ export const SERIES = {
     title: 'プログラミング演習問題集',
     description: '手を動かしてまなぶプログラミング演習問題集。',
     sourceUrl: 'https://github.com/coalg/notebook/tree/main/exercises',
+  },
+  'rust-csv': {
+    title: 'Rust と CSV パース入門（rust-csv チュートリアル翻訳）',
+    description: 'Andrew Gallant（BurntSushi）による Rust の csv クレート公式チュートリアル翻訳。',
+    sourceUrl: 'https://docs.rs/csv/latest/csv/tutorial/index.html',
+    standalone: true,
   },
 } as const satisfies Record<string, SeriesDefinition>;
 

@@ -15,6 +15,7 @@ export async function getStaticPaths() {
   const bySeries = new Map<string, SeriesEpisodeEntry[]>();
 
   for (const ep of allEpisodes) {
+    if (getSeries(ep.data.series).standalone) continue;
     const list = bySeries.get(ep.data.series);
     if (list) list.push(ep);
     else bySeries.set(ep.data.series, [ep]);

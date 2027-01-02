@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import type { SeriesId } from '../data/series';
+import { getSeries, type SeriesId } from '../data/series';
 import { isEntryPublished } from './publish';
 
 export type SeriesEpisodeEntry = CollectionEntry<'series'>;
@@ -35,5 +35,8 @@ export function getEpisodeSlug(entry: SeriesEpisodeEntry): string {
 }
 
 export function getEpisodeUrl(entry: SeriesEpisodeEntry): string {
+  if (getSeries(entry.data.series).standalone) {
+    return `/series/${entry.data.series}/`;
+  }
   return `/series/${entry.data.series}/${getEpisodeSlug(entry)}/`;
 }

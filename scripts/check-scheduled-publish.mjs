@@ -169,7 +169,20 @@ async function fetchLiveUrls(opts) {
   return urls;
 }
 
+async function loadStandaloneSeriesIds() {
+  const source = await readFile(path.resolve('src/data/series.ts'), 'utf-8').catch(() => '');
+  const standalone = new Set();
+  const blockRe = /['"]?([A-Za-z0-9_-]+)['"]?\s*:\s*\{([^}]*)\}/g;
+  for (const match of source.matchAll(blockRe)) {
+    if (/\bstandalone\s*:\s*true\b/.test(match[2])) {
+      standalone.add(match[1]);
+    }
+  }
+  return standalone;
+}
+
 async function collectEntries(siteUrl) {
+  const standaloneSeries = await loadStandaloneSeriesIds();
   const collections = [
     { name: 'posts', dir: path.resolve('src/content/posts') },
     { name: 'til', dir: path.resolve('src/content/til') },
@@ -200,9 +213,13 @@ async function collectEntries(siteUrl) {
       } else {
         const seriesId = fm.series;
         if (!seriesId) continue;
-        const prefix = `${seriesId}/`;
-        const slug = id.startsWith(prefix) ? id.slice(prefix.length) : id;
-        url = normalizeUrl(`${siteUrl}/series/${seriesId}/${slug}/`);
+        if (standaloneSeries.has(seriesId)) {
+          url = normalizeUrl(`${siteUrl}/series/${seriesId}/`);
+        } else {
+          const prefix = `${seriesId}/`;
+          const slug = id.startsWith(prefix) ? id.slice(prefix.length) : id;
+          url = normalizeUrl(`${siteUrl}/series/${seriesId}/${slug}/`);
+        }
       }
 
       items.push({

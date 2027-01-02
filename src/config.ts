@@ -6,7 +6,7 @@ export const SITE = {
   lang: 'ja',
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.ja',
-  copyrightStartYear: 2023,
+  copyrightStartYear: 2018,
   author: {
     name: 'coalg',
     bio: '',

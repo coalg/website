@@ -4,24 +4,27 @@ import { getAllSeries } from '../../data/series';
 import { getPublishedSeriesEpisodes } from '../../lib/series';
 
 const allSeries = getAllSeries();
-const counts = new Map<string, number>();
+const visibleSeries = [];
 
 for (const s of allSeries) {
   const eps = await getPublishedSeriesEpisodes(s.id);
-  counts.set(s.id, eps.length);
+  if (s.standalone && eps.length === 0) continue;
+  visibleSeries.push({ series: s, count: eps.length });
 }
 ---
 
 <BaseLayout title="シリーズ" description="連載一覧">
   <div class="page-column">
     <ul class="series-list">
-      {allSeries.map((s) => (
+      {visibleSeries.map(({ series: s, count }) => (
         <li class="series-list-item">
           <div class="series-list-row">
             <a class="series-list-title" href={`/series/${s.id}/`}>
               {s.title}
             </a>
-            <span class="series-list-count">全 {counts.get(s.id) ?? 0} 回</span>
+            {!s.standalone && (
+              <span class="series-list-count">全 {count} 回</span>
+            )}
           </div>
           <p class="series-list-desc">{s.description}</p>
         </li>

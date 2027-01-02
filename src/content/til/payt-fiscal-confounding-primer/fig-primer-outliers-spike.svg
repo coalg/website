@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-label="外れ値と基準年スパイクの模式図">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="392" viewBox="0 0 920 392" role="img" aria-label="外れ値と基準年スパイクの模式図">
   <title>図 15（実データ）：たった 1〜2 自治体の「極端値・基準年スパイク」が平均を歪める様子</title>
   <style>text { font-family: 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Meiryo', sans-serif; }</style>
   <defs>
@@ -16,7 +16,7 @@
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
     </marker>
   </defs>
-  <rect width="920" height="390" fill="#ffffff" rx="6"/>
+  <rect width="920" height="392" fill="#ffffff" rx="6"/>
   <text x="24" y="28" font-size="16" font-weight="800" fill="#0f172a">図 15（実データ）：たった 1〜2 自治体の「極端値・基準年スパイク」が平均を歪める様子</text>
   <text x="24" y="48" font-size="11.5" fill="#475569">左：単独処理 min=1 の追加22自治体の中央値は -11.0% なのに2町村が平均を引き上げる。右：平群町 2012年（e=-1）だけの突発スパイク。</text>
   <rect x="24" y="62" width="428" height="312" fill="#ffffff" stroke="#cbd5e1" rx="8"/>

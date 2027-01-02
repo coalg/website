@@ -10,7 +10,9 @@ import {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const episodes = await getPublishedSeriesEpisodes();
-  return episodes.map((episode) => ({
+  return episodes
+    .filter((episode) => !getSeries(episode.data.series).standalone)
+    .map((episode) => ({
     params: {
       series: episode.data.series,
       slug: getEpisodeSlug(episode),
