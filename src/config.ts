@@ -1,6 +1,6 @@
 export const SITE = {
   title: 'Ladder of the Blog',
-  description: '',
+  description: 'プログラミング、計算機科学、ソフトウェアエンジニアリングに関するブログ',
   url: 'https://transitive.pages.dev',
   locale: 'ja_JP',
   lang: 'ja',

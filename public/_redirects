@@ -1,0 +1,15 @@
+# Legacy URLs from pre-rebuild site (commit fb02bee)
+/blog / 301
+/rss.xml /atom.xml 301
+
+/aws-saa-c03-exam-record /posts/aws-saa-c03-exam-record/ 301
+/hlasm-and-z390-intro /posts/hlasm-and-z390-intro/ 301
+/ten-minutes-intro-to-nickel /posts/ten-minutes-intro-to-nickel/ 301
+/terraform-license-change-timeline /posts/terraform-license-change-timeline/ 301
+/zig-tutorial /posts/zig-tutorial/ 301
+
+/2024/cloudstrike-incident /posts/cloudstrike-incident/ 301
+/2024/japanese-logistics-issues /posts/japanese-logistics-issues/ 301
+/2024/learn-db-with-postgresql /posts/learn-db-with-postgresql/ 301
+/2025/dijkstra-about-foolishness-nlp /til/dijkstra-about-foolishness-nlp/ 301
+/2025/til-2025-03-16 /til/til-2025-03-16/ 301

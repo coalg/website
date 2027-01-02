@@ -2,25 +2,35 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
 import { getAllTags, type TagInfo } from '../../data/tags';
-import { getPostsByTag, type ArchiveItem } from '../../lib/posts';
-import { getTilsByTag, getTilUrl } from '../../lib/til';
+import { getPostsByTag, type ArchiveItem, type PostEntry } from '../../lib/posts';
+import { getTilsByTag, getTilUrl, type TilEntry } from '../../lib/til';
 
 export async function getStaticPaths() {
-  return getAllTags().map((tag) => ({
-    params: { tag: tag.id },
-    props: { tag },
-  }));
+  const results = await Promise.all(
+    getAllTags().map(async (tag) => {
+      const [posts, tils] = await Promise.all([
+        getPostsByTag(tag.id),
+        getTilsByTag(tag.id),
+      ]);
+      return { tag, posts, tils };
+    })
+  );
+
+  return results
+    .filter(({ posts, tils }) => posts.length + tils.length > 0)
+    .map(({ tag, posts, tils }) => ({
+      params: { tag: tag.id },
+      props: { tag, posts, tils },
+    }));
 }
 
 interface Props {
   tag: TagInfo;
+  posts: PostEntry[];
+  tils: TilEntry[];
 }
 
-const { tag } = Astro.props;
-const [posts, tils] = await Promise.all([
-  getPostsByTag(tag.id),
-  getTilsByTag(tag.id),
-]);
+const { tag, posts, tils } = Astro.props;
 
 const items: ArchiveItem[] = [
   ...posts.map((post) => ({
