@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="418" viewBox="0 0 920 418" role="img" aria-label="家庭ごみ有料化の隣接波及効果と地価への資本化検証">
+  <title>家庭ごみ有料化の隣接波及効果と地価への資本化検証</title>
+  <style>text { font-family: 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Meiryo', sans-serif; }</style>
+  <rect width="920" height="418" fill="#ffffff" rx="4"/>
+  <text x="20" y="25" font-size="15.5" font-weight="800" fill="#0f172a">家庭ごみ有料化における隣接自治体波及効果および地価（最大14年）の推定結果</text>
+  <text x="20" y="44" font-size="11.0" fill="#475569">全仕様・全推定量の95%信頼区間が0を跨ぎ、越境排出増・中長期の地価下落ともに統計的に有意な効果は検出されなかった。</text>
+  <rect x="18" y="56" width="884" height="346" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <rect x="427.3" y="70" width="84.6" height="296" fill="#f0fdf4" opacity="0.8"/>
+  <text x="469.6" y="83" font-size="9.3" font-weight="700" fill="#047857" text-anchor="middle">±1% 近傍</text>
+  <line x1="300.5" y1="88" x2="300.5" y2="366" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="300.5" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">-4%</text>
+  <line x1="342.7" y1="88" x2="342.7" y2="366" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="342.7" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">-3%</text>
+  <line x1="385.0" y1="88" x2="385.0" y2="366" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="385.0" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">-2%</text>
+  <line x1="427.3" y1="88" x2="427.3" y2="366" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="427.3" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">-1%</text>
+  <line x1="469.6" y1="88" x2="469.6" y2="366" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="469.6" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">0%</text>
+  <line x1="511.9" y1="88" x2="511.9" y2="366" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="511.9" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">+1%</text>
+  <line x1="554.2" y1="88" x2="554.2" y2="366" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="554.2" y="381" font-size="9.8" fill="#64748b" text-anchor="middle">+2%</text>
+  <text x="440.0" y="396" font-size="10.0" font-weight="700" fill="#334155" text-anchor="middle">推定効果 ATT（対数 %・CS系は県クラスターSE t_(G-1) 基準 CI）</text>
+  <text x="32" y="108.0" font-size="10.4" font-weight="700" fill="#1e293b">隣接未導入の生活系ごみ排出量</text>
+  <text x="32" y="122.0" font-size="9.4" fill="#475569">Spillover CS (S0)</text>
+  <line x1="342.3" y1="110.0" x2="515.3" y2="110.0" stroke="#0284c7" stroke-width="2.2"/>
+  <line x1="342.3" y1="105.5" x2="342.3" y2="114.5" stroke="#0284c7" stroke-width="1.8"/>
+  <line x1="515.3" y1="105.5" x2="515.3" y2="114.5" stroke="#0284c7" stroke-width="1.8"/>
+  <circle cx="429.0" cy="110.0" r="4.6" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="602" y="113.5" font-size="9.5" font-weight="600" fill="#334155">-0.96%  95%CI [-3.01, +1.08]  (県p=0.341, MDE 2.89%)</text>
+  <rect x="24" y="132.0" width="872" height="40.0" fill="#f8fafc" opacity="0.78"/>
+  <line x1="24" y1="132.0" x2="896" y2="132.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="32" y="148.0" font-size="10.4" font-weight="700" fill="#1e293b">住宅地地価（最大14年）</text>
+  <text x="32" y="162.0" font-size="9.4" fill="#475569">Unadj CS (S0)</text>
+  <line x1="393.9" y1="150.0" x2="507.7" y2="150.0" stroke="#475569" stroke-width="2.2"/>
+  <line x1="393.9" y1="145.5" x2="393.9" y2="154.5" stroke="#475569" stroke-width="1.8"/>
+  <line x1="507.7" y1="145.5" x2="507.7" y2="154.5" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="451.0" cy="150.0" r="4.6" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="602" y="153.5" font-size="9.5" font-weight="600" fill="#334155">-0.44%  95%CI [-1.79, +0.90]  (県p=0.511, MDE 1.91%)</text>
+  <text x="32" y="188.0" font-size="10.4" font-weight="700" fill="#1e293b">住宅地地価（最大14年）</text>
+  <text x="32" y="202.0" font-size="9.4" fill="#475569">SDID (S0, 50回)</text>
+  <line x1="396.4" y1="190.0" x2="503.0" y2="190.0" stroke="#047857" stroke-width="2.2"/>
+  <line x1="396.4" y1="185.5" x2="396.4" y2="194.5" stroke="#047857" stroke-width="1.8"/>
+  <line x1="503.0" y1="185.5" x2="503.0" y2="194.5" stroke="#047857" stroke-width="1.8"/>
+  <rect x="444.9" y="185.2" width="9.6" height="9.6" fill="#047857" stroke="#ffffff" stroke-width="1.2" transform="rotate(45 449.7 190.0)"/>
+  <text x="602" y="193.5" font-size="9.5" font-weight="600" fill="#334155">-0.47%  95%CI [-1.73, +0.79]  (SE 0.64%, p=0.462)</text>
+  <rect x="24" y="212.0" width="872" height="40.0" fill="#f8fafc" opacity="0.78"/>
+  <text x="32" y="228.0" font-size="10.4" font-weight="700" fill="#1e293b">住宅地地価（最大14年）</text>
+  <text x="32" y="242.0" font-size="9.4" fill="#475569">DR-CS-DID (S0)</text>
+  <line x1="418.0" y1="230.0" x2="484.8" y2="230.0" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="418.0" y1="225.5" x2="418.0" y2="234.5" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="484.8" y1="225.5" x2="484.8" y2="234.5" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="447.0" y="225.6" width="8.8" height="8.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="602" y="233.5" font-size="9.5" font-weight="600" fill="#334155">-0.43%  95%CI [-1.22, +0.36]  (県p=0.279, MDE 1.12%)</text>
+  <line x1="24" y1="252.0" x2="896" y2="252.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="32" y="268.0" font-size="10.4" font-weight="700" fill="#1e293b">商業地地価（最大14年）</text>
+  <text x="32" y="282.0" font-size="9.4" fill="#475569">Unadj CS (S0)</text>
+  <line x1="339.4" y1="270.0" x2="535.1" y2="270.0" stroke="#475569" stroke-width="2.2"/>
+  <line x1="339.4" y1="265.5" x2="339.4" y2="274.5" stroke="#475569" stroke-width="1.8"/>
+  <line x1="535.1" y1="265.5" x2="535.1" y2="274.5" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="437.5" cy="270.0" r="4.6" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="602" y="273.5" font-size="9.5" font-weight="600" fill="#334155">-0.76%  95%CI [-3.08, +1.55]  (県p=0.510, MDE 3.29%)</text>
+  <rect x="24" y="292.0" width="872" height="40.0" fill="#f8fafc" opacity="0.78"/>
+  <text x="32" y="308.0" font-size="10.4" font-weight="700" fill="#1e293b">商業地地価（最大14年）</text>
+  <text x="32" y="322.0" font-size="9.4" fill="#475569">SDID (S0, 50回)</text>
+  <line x1="313.1" y1="310.0" x2="567.7" y2="310.0" stroke="#047857" stroke-width="2.2"/>
+  <line x1="313.1" y1="305.5" x2="313.1" y2="314.5" stroke="#047857" stroke-width="1.8"/>
+  <line x1="567.7" y1="305.5" x2="567.7" y2="314.5" stroke="#047857" stroke-width="1.8"/>
+  <rect x="435.6" y="305.2" width="9.6" height="9.6" fill="#047857" stroke="#ffffff" stroke-width="1.2" transform="rotate(45 440.4 310.0)"/>
+  <text x="602" y="313.5" font-size="9.5" font-weight="600" fill="#334155">-0.69%  95%CI [-3.70, +2.32]  (SE 1.54%, p=0.654)</text>
+  <text x="32" y="348.0" font-size="10.4" font-weight="700" fill="#1e293b">商業地地価（最大14年）</text>
+  <text x="32" y="362.0" font-size="9.4" fill="#475569">DR-CS-DID (S0)</text>
+  <line x1="353.7" y1="350.0" x2="507.2" y2="350.0" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="353.7" y1="345.5" x2="353.7" y2="354.5" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="507.2" y1="345.5" x2="507.2" y2="354.5" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="426.3" y="345.6" width="8.8" height="8.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="602" y="353.5" font-size="9.5" font-weight="600" fill="#334155">-0.92%  95%CI [-2.74, +0.89]  (県p=0.311, MDE 2.58%)</text>
+</svg>

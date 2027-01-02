@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-label="同一地点前年比連鎖指数の模式図">
+  <title>図 9（架空例）：地価の「同一地点前年比連鎖指数」で転校生効果を消す仕組み</title>
+  <style>text { font-family: 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Meiryo', sans-serif; }</style>
+  <defs>
+    <marker id="arrow_dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow_red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
+    </marker>
+    <marker id="arrow_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="920" height="390" fill="#ffffff" rx="6"/>
+  <text x="24" y="28" font-size="16" font-weight="800" fill="#0f172a">図 9（架空例）：地価の「同一地点前年比連鎖指数」で転校生効果を消す仕組み</text>
+  <text x="24" y="48" font-size="11.5" fill="#475569">あおば市では各地点の地価は 0% で不変なのに、2017年に高級地点③が新設されると単純平均は +133% 暴騰に見えてしまう。</text>
+  <rect x="24" y="62" width="872" height="312" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="255" y="86" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2015年</text>
+  <text x="490" y="86" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2016年</text>
+  <text x="725" y="86" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">2017年</text>
+  <text x="155" y="130" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">地点①（旧住宅地）</text>
+  <rect x="195" y="108" width="120" height="32" rx="6" fill="#eff6ff" stroke="#0284c7"/>
+  <text x="255" y="128" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">10 万円/㎡</text>
+  <rect x="430" y="108" width="120" height="32" rx="6" fill="#eff6ff" stroke="#0284c7"/>
+  <text x="490" y="128" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">10 万円/㎡</text>
+  <line x1="315" y1="124" x2="426" y2="124" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow_blue)"/>
+  <text x="372" y="116" font-size="10" font-weight="700" fill="#0284c7" text-anchor="middle">変化 0%</text>
+  <rect x="665" y="108" width="120" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="725" y="128" font-size="10.5" fill="#64748b" text-anchor="middle">× 調査廃止</text>
+  <text x="155" y="190" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">地点②（標準住宅）</text>
+  <rect x="195" y="168" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#047857"/>
+  <text x="255" y="188" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">20 万円/㎡</text>
+  <rect x="430" y="168" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#047857"/>
+  <text x="490" y="188" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">20 万円/㎡</text>
+  <rect x="665" y="168" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#047857"/>
+  <text x="725" y="188" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">20 万円/㎡</text>
+  <line x1="315" y1="184" x2="426" y2="184" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow_green)"/>
+  <text x="372" y="176" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">変化 0%</text>
+  <line x1="550" y1="184" x2="661" y2="184" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow_green)"/>
+  <text x="606" y="176" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">変化 0%</text>
+  <text x="155" y="250" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">地点③（駅前新規）</text>
+  <rect x="195" y="228" width="120" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="255" y="248" font-size="10.5" fill="#64748b" text-anchor="middle">（地点なし）</text>
+  <rect x="430" y="228" width="120" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="490" y="248" font-size="10.5" fill="#64748b" text-anchor="middle">（地点なし）</text>
+  <rect x="665" y="228" width="120" height="32" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+  <text x="725" y="248" font-size="11" font-weight="800" fill="#be123c" text-anchor="middle">50 万円 (新規)</text>
+  <rect x="44" y="284" width="405" height="72" rx="6" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="60" y="308" font-size="11.5" font-weight="800" fill="#be123c">単純な市全体平均のワナ（構成変化バイアス）</text>
+  <text x="60" y="328" font-size="10.5" fill="#334155">2015–16平均: 15万円 → 2017平均 (20万と50万): 35万円</text>
+  <text x="60" y="346" font-size="10.5" font-weight="700" fill="#be123c">地価は不変なのに +133% 大暴騰に見えてしまう！</text>
+  <rect x="470" y="284" width="405" height="72" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="486" y="308" font-size="11.5" font-weight="800" fill="#047857">同一地点前年比連鎖指数（本論文 L02-25 処理）</text>
+  <text x="486" y="328" font-size="10.5" fill="#334155">15→16年 (①②平均): 0% ＋ 16→17年 (②のみ): 0%</text>
+  <text x="486" y="346" font-size="10.5" font-weight="700" fill="#047857">累積連鎖 ＝ 0%（相手のない③を除外し正しく計測！）</text>
+</svg>

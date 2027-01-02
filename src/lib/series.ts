@@ -1,13 +1,15 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { SeriesId } from '../data/series';
+import { isEntryPublished } from './publish';
 
 export type SeriesEpisodeEntry = CollectionEntry<'series'>;
 
 export async function getPublishedSeriesEpisodes(
   seriesId?: SeriesId
 ): Promise<SeriesEpisodeEntry[]> {
+  const now = new Date();
   const entries = await getCollection('series', ({ data }) => {
-    if (import.meta.env.PROD && data.draft) {
+    if (import.meta.env.PROD && !isEntryPublished(data, now)) {
       return false;
     }
     if (seriesId && data.series !== seriesId) {

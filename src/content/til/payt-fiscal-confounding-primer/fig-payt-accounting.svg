@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-label="家庭ごみ有料化の円/人ベース会計恒等式と県内CS-DID検証">
+  <title>家庭ごみ有料化の円/人ベース会計恒等式と県内CS-DID検証</title>
+  <style>text { font-family: 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Meiryo', sans-serif; }</style>
+  <defs>
+    <pattern id="hatch_warn" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#fef3c7"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#d97706" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+  <rect width="920" height="420" fill="#ffffff" rx="4"/>
+  <text x="20" y="25" font-size="15.5" font-weight="800" fill="#0f172a">ごみ有料化の1人あたり収支規模比較 ＆ 全国対 同一都道府県内 CS-DID</text>
+  <text x="20" y="44" font-size="11.0" fill="#475569">全項目を負＝削減／正＝増加で統一。一般財源軽減（-2,635円）の背後で投資的経費（-28,412円）・起債（-11,078円）の圧縮が同時発生。</text>
+  <rect x="20" y="56" width="500" height="348" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="34" y="77" font-size="12.5" font-weight="700" fill="#0f172a">(a) 1人あたり実額の収支規模比較（円/人・年）</text>
+  <rect x="34" y="85" width="11" height="8" rx="1.5" fill="#94a3b8"/>
+  <text x="49" y="92.5" font-size="9.2" fill="#334155">全国 CS-DID</text>
+  <rect x="125" y="85" width="11" height="8" rx="1.5" fill="#0f766e"/>
+  <text x="140" y="92.5" font-size="9.2" fill="#334155">県内 CS-DID（直接・福祉等）</text>
+  <rect x="285" y="85" width="11" height="8" rx="1.5" fill="#be123c"/>
+  <text x="300" y="92.5" font-size="9.2" fill="#334155">県内 CS-DID（投資・起債圧縮）</text>
+  <rect x="534" y="56" width="366" height="348" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="548" y="77" font-size="12.5" font-weight="700" fill="#0f172a">(b) 全国 CS-DID vs 同一都道府県内 CS-DID</text>
+  <rect x="548" y="85" width="10" height="8" rx="1.5" fill="#94a3b8"/>
+  <text x="562" y="92.5" font-size="8.8" fill="#334155">全国</text>
+  <rect x="594" y="85" width="10" height="8" rx="1.5" fill="#047857"/>
+  <text x="608" y="92.5" font-size="8.8" fill="#334155">県内(頑健)</text>
+  <rect x="665" y="85" width="10" height="8" rx="1.5" fill="url(#hatch_warn)" stroke="#b45309" stroke-width="0.9"/>
+  <text x="679" y="92.5" font-size="8.8" fill="#334155">県内(減衰・非有意)</text>
+  <rect x="772" y="85" width="10" height="8" rx="1.5" fill="#be123c"/>
+  <text x="786" y="92.5" font-size="8.8" fill="#334155">県内(同時健全化)</text>
+  <line x1="193.2" y1="100" x2="193.2" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="193.2" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">-30千</text>
+  <line x1="269.0" y1="100" x2="269.0" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="269.0" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">-20千</text>
+  <line x1="344.8" y1="100" x2="344.8" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="344.8" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">-10千</text>
+  <line x1="420.6" y1="100" x2="420.6" y2="366" stroke="#334155" stroke-width="1.4"/>
+  <text x="420.6" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">0</text>
+  <line x1="496.4" y1="100" x2="496.4" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="496.4" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">+10千</text>
+  <text x="342" y="395" font-size="9.5" fill="#64748b" text-anchor="middle">推定 ATT（円/人・年；負＝減少・軽減、正＝増加）</text>
+  <text x="172" y="122.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">ごみ手数料収入 (S3)</text>
+  <rect x="420.6" y="106.0" width="8.5" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="420.6" y="119.0" width="7.8" height="11.0" rx="1.8" fill="#0f766e"/>
+  <text x="433.1" y="128.0" font-size="8.4" font-weight="500" fill="#0f172a" text-anchor="start">+1,025 (p&lt;.001)</text>
+  <text x="172" y="154.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">ごみ一般財源負担 (S0)</text>
+  <rect x="400.6" y="138.5" width="20.0" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="388.1" y="151.5" width="32.5" height="11.0" rx="1.8" fill="#0f766e"/>
+  <text x="384.1" y="160.5" font-size="8.4" font-weight="700" fill="#0f766e" text-anchor="end">-4,292 (p=.015*)</text>
+  <text x="172" y="187.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">直営建設改良費 (1%Win)</text>
+  <rect x="411.7" y="171.0" width="8.9" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="410.2" y="184.0" width="10.4" height="11.0" rx="1.8" fill="#0f766e"/>
+  <text x="406.2" y="193.0" font-size="8.4" font-weight="700" fill="#0f766e" text-anchor="end">-1,374 (p=.027*)</text>
+  <line x1="28" y1="199.0" x2="510" y2="199.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="172" y="219.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">民生費・実額 (1%Win)</text>
+  <rect x="420.6" y="203.5" width="49.5" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="420.6" y="216.5" width="54.7" height="11.0" rx="1.8" fill="#0f766e"/>
+  <text x="416.6" y="225.5" font-size="8.4" font-weight="500" fill="#0f172a" text-anchor="end">+7,210 (p=.139)</text>
+  <text x="172" y="252.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">└ うち災害救助費</text>
+  <rect x="420.6" y="236.0" width="29.8" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="420.6" y="249.0" width="29.3" height="11.0" rx="1.8" fill="#0f766e"/>
+  <text x="416.6" y="258.0" font-size="8.4" font-weight="500" fill="#0f172a" text-anchor="end">+3,858 (p=.213)</text>
+  <text x="172" y="284.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">純積立フロー (1%Win)</text>
+  <rect x="420.6" y="268.5" width="31.6" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="420.6" y="281.5" width="56.5" height="11.0" rx="1.8" fill="#0f766e"/>
+  <text x="416.6" y="290.5" font-size="8.4" font-weight="500" fill="#0f172a" text-anchor="end">+7,454 (p=.290)</text>
+  <line x1="28" y1="296.5" x2="510" y2="296.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="172" y="317.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">地方債発行額</text>
+  <rect x="381.2" y="301.0" width="39.4" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="336.6" y="314.0" width="84.0" height="11.0" rx="1.8" fill="#be123c"/>
+  <text x="332.6" y="323.0" font-size="8.4" font-weight="700" fill="#be123c" text-anchor="end">-11,078 (p=.018*)</text>
+  <text x="172" y="349.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">普通建設事業費 (1%Win)</text>
+  <rect x="322.9" y="333.5" width="97.8" height="11.0" rx="1.8" fill="#94a3b8"/>
+  <rect x="205.2" y="346.5" width="215.4" height="11.0" rx="1.8" fill="#be123c"/>
+  <text x="424.6" y="355.5" font-size="8.4" font-weight="700" fill="#be123c" text-anchor="start">-28,412 (p=.037*)</text>
+  <line x1="679.4" y1="100" x2="679.4" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="679.4" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">-10</text>
+  <line x1="707.8" y1="100" x2="707.8" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="707.8" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">-5</text>
+  <line x1="736.3" y1="100" x2="736.3" y2="366" stroke="#334155" stroke-width="1.4"/>
+  <text x="736.3" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">0</text>
+  <line x1="764.8" y1="100" x2="764.8" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="764.8" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">+5</text>
+  <line x1="793.2" y1="100" x2="793.2" y2="366" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="793.2" y="380" font-size="9.2" fill="#64748b" text-anchor="middle">+10</text>
+  <text x="720" y="395" font-size="9.2" fill="#64748b" text-anchor="middle">県内比較で直接効果・将来負担減は持続、基金・繰出は喪失</text>
+  <text x="662" y="129.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">生活系ごみ排出 (%)</text>
+  <rect x="713.3" y="110.0" width="23.1" height="14.5" rx="2" fill="#94a3b8"/>
+  <rect x="709.9" y="127.5" width="26.4" height="14.5" rx="2" fill="#047857"/>
+  <text x="740.3" y="138.0" font-size="8.2" font-weight="600" fill="#0f172a" text-anchor="start">-4.64 (p=.0005*)</text>
+  <text x="662" y="171.5" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">手数料収入 (百円, S3)</text>
+  <rect x="736.3" y="152.5" width="63.5" height="14.5" rx="2" fill="#94a3b8"/>
+  <rect x="736.3" y="170.0" width="58.3" height="14.5" rx="2" fill="#047857"/>
+  <text x="798.7" y="180.5" font-size="8.2" font-weight="600" fill="#334155" text-anchor="start">+10.25 (p&lt;.001*)</text>
+  <text x="662" y="214.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">一般財源負担 (千円)</text>
+  <rect x="721.3" y="195.0" width="15.0" height="14.5" rx="2" fill="#94a3b8"/>
+  <rect x="711.9" y="212.5" width="24.4" height="14.5" rx="2" fill="#047857"/>
+  <text x="740.3" y="223.0" font-size="8.2" font-weight="600" fill="#0f172a" text-anchor="start">-4.29 (p=.015*)</text>
+  <line x1="544" y1="232.0" x2="888" y2="232.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="662" y="256.5" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">積立金現在高対数 (%)</text>
+  <rect x="736.3" y="237.5" width="60.9" height="14.5" rx="2" fill="#94a3b8"/>
+  <rect x="736.3" y="255.0" width="31.4" height="14.5" rx="2" fill="url(#hatch_warn)" stroke="#b45309" stroke-width="1.1"/>
+  <text x="771.7" y="265.5" font-size="8.2" font-weight="600" fill="#334155" text-anchor="start">+5.52 (p=.413)</text>
+  <text x="662" y="299.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">積立金繰出 (千円)</text>
+  <rect x="736.3" y="280.0" width="39.5" height="14.5" rx="2" fill="#94a3b8"/>
+  <rect x="736.3" y="297.5" width="3.5" height="14.5" rx="2" fill="url(#hatch_warn)" stroke="#b45309" stroke-width="1.1"/>
+  <text x="743.8" y="308.0" font-size="8.2" font-weight="600" fill="#334155" text-anchor="start">+0.61 (p=.894)</text>
+  <line x1="544" y1="317.0" x2="888" y2="317.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="662" y="341.5" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">将来負担比率 (pp)</text>
+  <rect x="693.5" y="322.5" width="42.8" height="14.5" rx="2" fill="#94a3b8"/>
+  <rect x="682.0" y="340.0" width="54.3" height="14.5" rx="2" fill="#be123c" stroke="#881337" stroke-width="1.1"/>
+  <text x="740.3" y="350.5" font-size="8.2" font-weight="600" fill="#0f172a" text-anchor="start">-9.54 (p=.049*)</text>
+</svg>

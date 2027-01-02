@@ -5,7 +5,7 @@ import Comments from '../components/Comments.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { getTag, type TagId } from '../data/tags';
 import type { SeriesId } from '../data/series';
-import { formatDate, formatIsoDate } from '../lib/posts';
+import { formatDate, formatDateTimeJst, formatIsoDate, isScheduled } from '../lib/posts';
 
 interface SeriesNavInfo {
   seriesId: SeriesId;
@@ -66,6 +66,7 @@ const tocHeadings = headings
 const hasToc =
   tocHeadings.length > 0 &&
   !(tocHeadings.length === 1 && tocHeadings[0].text === '参考文献');
+const scheduled = !draft && isScheduled(publishedAt);
 ---
 
 <BaseLayout
@@ -97,6 +98,11 @@ const hasToc =
           </span>
         )}
         {draft && <span class="draft-badge">下書き（ローカル表示のみ）</span>}
+        {scheduled && (
+          <span class="scheduled-badge">
+            予約投稿（{formatDateTimeJst(publishedAt)} 公開予定・ローカル表示のみ）
+          </span>
+        )}
         {tags.length > 0 && (
           <span class="article-tags" aria-label="タグ">
             {tags.map((tagId) => {

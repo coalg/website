@@ -1,11 +1,62 @@
+import { readFile } from 'node:fs/promises';
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { TAG_IDS } from './data/tags';
 import { SERIES_IDS } from './data/series';
+import {
+  extractRawFrontmatterField,
+  isUtcMidnight,
+  parseJstDate,
+} from './lib/publish';
+
+const jstDateSchema = z.preprocess((value) => parseJstDate(value) ?? value, z.date());
+
+/**
+ * Wrap Astro's glob loader so unquoted YAML `YYYY-MM-DD` (parsed by js-yaml as
+ * UTC midnight) is unambiguously distinguished from `YYYY-MM-DDTHH:MM:SS+09:00`
+ * or `YYYY-MM-DDT00:00:00Z` by reading the raw frontmatter scalar when needed.
+ */
+function jstGlob(options: Parameters<typeof glob>[0]): Loader {
+  const baseLoader = glob(options);
+  return {
+    name: baseLoader.name,
+    async load(ctx) {
+      const wrappedParseData: typeof ctx.parseData = async (args) => {
+        const rawData = args.data;
+        const needsRawLookup =
+          Boolean(args.filePath) &&
+          ((rawData.publishedAt instanceof Date && isUtcMidnight(rawData.publishedAt)) ||
+            (rawData.updatedAt instanceof Date && isUtcMidnight(rawData.updatedAt)));
+
+        if (needsRawLookup && args.filePath) {
+          try {
+            const source = await readFile(args.filePath, 'utf-8');
+            const normalized: Record<string, unknown> = { ...rawData };
+            for (const field of ['publishedAt', 'updatedAt'] as const) {
+              const value = rawData[field];
+              if (value instanceof Date && isUtcMidnight(value)) {
+                const rawScalar = extractRawFrontmatterField(source, field);
+                const parsed = parseJstDate(value, rawScalar);
+                if (parsed) normalized[field] = parsed;
+              }
+            }
+            return ctx.parseData({ ...args, data: normalized as typeof rawData });
+          } catch {
+            // Fall through to default parseData
+          }
+        }
+
+        return ctx.parseData(args);
+      };
+
+      return baseLoader.load({ ...ctx, parseData: wrappedParseData });
+    },
+  };
+}
 
 const posts = defineCollection({
-  loader: glob({
+  loader: jstGlob({
     base: './src/content/posts',
     pattern: '**/*.{md,mdx}',
     generateId: ({ entry }) =>
@@ -19,8 +70,8 @@ const posts = defineCollection({
       .object({
         title: z.string().trim().min(1, 'title は必須です'),
         description: z.string().trim().min(1).optional(),
-        publishedAt: z.coerce.date(),
-        updatedAt: z.coerce.date().optional(),
+        publishedAt: jstDateSchema,
+        updatedAt: jstDateSchema.optional(),
         tags: z.array(z.enum(TAG_IDS)),
         draft: z.boolean().default(false),
         ogImage: image().optional(),
@@ -32,7 +83,7 @@ const posts = defineCollection({
 });
 
 const series = defineCollection({
-  loader: glob({
+  loader: jstGlob({
     base: './src/content/series',
     pattern: '**/*.{md,mdx}',
     generateId: ({ entry }) =>
@@ -46,8 +97,8 @@ const series = defineCollection({
       title: z.string().trim().min(1, 'title は必須です'),
       series: z.enum(SERIES_IDS),
       order: z.number().int().positive(),
-      publishedAt: z.coerce.date(),
-      updatedAt: z.coerce.date().optional(),
+      publishedAt: jstDateSchema,
+      updatedAt: jstDateSchema.optional(),
       description: z.string().trim().min(1).optional(),
       draft: z.boolean().default(false),
     })
@@ -58,7 +109,7 @@ const series = defineCollection({
 });
 
 const til = defineCollection({
-  loader: glob({
+  loader: jstGlob({
     base: './src/content/til',
     pattern: '**/*.{md,mdx}',
     generateId: ({ entry }) =>
@@ -72,8 +123,8 @@ const til = defineCollection({
       .object({
         title: z.string().trim().min(1, 'title は必須です'),
         description: z.string().trim().min(1).optional(),
-        publishedAt: z.coerce.date(),
-        updatedAt: z.coerce.date().optional(),
+        publishedAt: jstDateSchema,
+        updatedAt: jstDateSchema.optional(),
         tags: z.array(z.enum(TAG_IDS)).default([]),
         draft: z.boolean().default(false),
         ogImage: image().optional(),

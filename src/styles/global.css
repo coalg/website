@@ -403,6 +403,20 @@ a:hover {
   vertical-align: 0.08em;
 }
 
+.scheduled-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.06rem 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #1f6b5c;
+  border: 1px solid #1f6b5c;
+  background: #eef7f5;
+  border-radius: 2px;
+  vertical-align: 0.08em;
+}
+
 /* Tags (hashtag links inline with article meta) */
 .tag-link {
   color: var(--color-muted);

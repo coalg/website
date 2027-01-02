@@ -1,0 +1,44 @@
+name: Scheduled Publish
+
+on:
+  schedule:
+    # Run hourly at :05 UTC (e.g. 00:05, 09:05, 18:05 JST)
+    - cron: '5 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: Trigger Cloudflare Pages deploy even if no scheduled post is due
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+
+      - name: Check scheduled entries
+        id: check
+        run: node scripts/check-scheduled-publish.mjs
+
+      - name: Trigger Cloudflare Pages Deploy Hook
+        if: steps.check.outputs.should_deploy == 'true' || inputs.force_deploy == true
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CLOUDFLARE_DEPLOY_HOOK" ]; then
+            echo "::warning::CLOUDFLARE_DEPLOY_HOOK secret is not configured. Skipping deploy trigger."
+            exit 1
+          fi
+          curl -fsS -X POST "$CLOUDFLARE_DEPLOY_HOOK"
+          echo "Triggered Cloudflare Pages deploy hook."

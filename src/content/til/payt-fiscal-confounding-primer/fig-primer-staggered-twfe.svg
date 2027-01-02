@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-label="段階導入における負の重みバイアス図">
+  <title>図 4（架空例）：段階導入のワナ — 既導入の A 市を比較対象にすると符号が逆転する</title>
+  <style>text { font-family: 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Meiryo', sans-serif; }</style>
+  <defs>
+    <marker id="arrow_dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow_red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#be123c"/>
+    </marker>
+    <marker id="arrow_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow_blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="920" height="420" fill="#ffffff" rx="6"/>
+  <text x="24" y="28" font-size="16" font-weight="800" fill="#0f172a">図 4（架空例）：段階導入のワナ — 既導入の A 市を比較対象にすると符号が逆転する</text>
+  <text x="24" y="48" font-size="11.5" fill="#475569">背景トレンドは 0。有料化は「1年目に -10 袋、2年目以降に累積で計 -30 袋（さらに -20 袋）」減る真の効果をもつとする。</text>
+  <rect x="24" y="62" width="872" height="215" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <line x1="250" y1="92" x2="250" y2="262" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="250" y="84" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">2012年 (t1)</text>
+  <line x1="490" y1="92" x2="490" y2="262" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="490" y="84" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">2016年 (t2)</text>
+  <line x1="740" y1="92" x2="740" y2="262" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="740" y="84" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">2018年 (t3)</text>
+  <text x="155" y="141" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="end">A市（先行導入）</text>
+  <rect x="179.0" y="122" width="142" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="250.0" y="140" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">無料 100袋</text>
+  <rect x="419.0" y="122" width="142" height="28" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="490.0" y="140" font-size="10.5" font-weight="700" fill="#9a3412" text-anchor="middle">有料1年目 90袋</text>
+  <rect x="651.0" y="122" width="178" height="28" rx="6" fill="#fdba74" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="740.0" y="140" font-size="10.5" font-weight="700" fill="#7c2d12" text-anchor="middle">有料3年目 70袋 (さらに-20!)</text>
+  <text x="155" y="193" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="end">B市（後発導入）</text>
+  <rect x="179.0" y="174" width="142" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="250.0" y="192" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">無料 100袋</text>
+  <rect x="419.0" y="174" width="142" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="490.0" y="192" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">無料 100袋</text>
+  <rect x="651.0" y="174" width="178" height="28" rx="6" fill="#a7f3d0" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="740.0" y="192" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">有料1年目 90袋 (今回-10!)</text>
+  <text x="155" y="245" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="end">C市（ずっと無料）</text>
+  <rect x="179.0" y="226" width="142" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="250.0" y="244" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">無料 100袋</text>
+  <rect x="419.0" y="226" width="142" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="490.0" y="244" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">無料 100袋</text>
+  <rect x="651.0" y="226" width="178" height="28" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="740.0" y="244" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">無料 100袋 (変化 0)</text>
+  <rect x="24" y="290" width="428" height="112" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.2"/>
+  <text x="40" y="314" font-size="12.5" font-weight="800" fill="#047857">正しい比較（B市 vs 未導入の C市）：CS-DID 方式</text>
+  <text x="40" y="338" font-size="11.2" fill="#0f172a">B市の変化 (90 - 100) ＝ -10 袋</text>
+  <text x="40" y="358" font-size="11.2" fill="#0f172a">C市の変化 (100 - 100) ＝ 0 袋</text>
+  <text x="40" y="384" font-size="12" font-weight="800" fill="#047857">差の差 ＝ (-10) - 0 ＝ -10 袋（正しい効果！）</text>
+  <rect x="468" y="290" width="428" height="112" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.2"/>
+  <text x="484" y="314" font-size="12.5" font-weight="800" fill="#be123c">バグった比較（B市 vs 既導入の A市）：従来 TWFE が混ぜる比較</text>
+  <text x="484" y="338" font-size="11.2" fill="#0f172a">B市の変化 (90 - 100) ＝ -10 袋</text>
+  <text x="484" y="358" font-size="11.2" fill="#0f172a">A市の変化 (70 - 90) ＝ -20 袋（累積効果が強く出ただけ）</text>
+  <text x="484" y="384" font-size="12" font-weight="800" fill="#be123c">差の差 ＝ (-10) - (-20) ＝ +10 袋（符号が逆転！！）</text>
+</svg>

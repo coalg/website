@@ -3,6 +3,7 @@ import {
   formatDate,
   formatIsoDate,
   groupItemsByYear,
+  isScheduled,
   type ArchiveItem,
 } from '../lib/posts';
 
@@ -28,6 +29,9 @@ const yearGroups = groupItemsByYear(items);
               <a class="post-list-link" href={item.href}>
                 {item.title}
                 {item.draft && <span class="draft-badge">下書き</span>}
+                {!item.draft && isScheduled(item.publishedAt) && (
+                  <span class="scheduled-badge">予約</span>
+                )}
               </a>
               <time class="post-list-date" datetime={formatIsoDate(item.publishedAt)}>
                 {formatDate(item.publishedAt)}

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="418" viewBox="0 0 920 418" role="img" aria-label="一部事務組合加入群と単独処理群の財政指標比較">
+  <title>一部事務組合加入群と単独処理群の財政指標比較</title>
+  <style>text { font-family: 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Meiryo', sans-serif; }</style>
+  <defs>
+    <pattern id="hatch_solo" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="5" height="5" fill="#be123c"/>
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#881337" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect width="920" height="418" fill="#ffffff" rx="4"/>
+  <text x="20" y="25" font-size="15.5" font-weight="800" fill="#0f172a">一部事務組合・広域連合の加入形態別にみた主要財政指標の推定比較（全コホート min=1）</text>
+  <text x="20" y="44" font-size="11.0" fill="#475569">単独処理群（n=37）に地方債・普通建設事業費の圧縮が集中。組合加入群（n=65）の積立金対数増も県内比較で有意性を失う。</text>
+  <rect x="20" y="56" width="486" height="346" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="34" y="78" font-size="12.5" font-weight="700" fill="#0f172a">(a) 1人あたり実額の全国・県内 CS-DID（円/人・年）</text>
+  <rect x="520" y="56" width="380" height="346" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="534" y="78" font-size="12.5" font-weight="700" fill="#0f172a">(b) 積立金（対数 %）および普通会計・補助費等（円/人）</text>
+  <rect x="34" y="88" width="10" height="8" rx="1.5" fill="#94a3b8"/>
+  <text x="48" y="95.5" font-size="9.3" fill="#334155">全国 CS-DID</text>
+  <rect x="126" y="88" width="10" height="8" rx="1.5" fill="#0284c7"/>
+  <text x="140" y="95.5" font-size="9.3" fill="#334155">県内 CS-DID（組合加入）</text>
+  <rect x="276" y="88" width="10" height="8" rx="1.5" fill="url(#hatch_solo)" stroke="#881337" stroke-width="0.8"/>
+  <text x="290" y="95.5" font-size="9.3" fill="#334155">県内 CS-DID（単独処理）</text>
+  <line x1="185.5" y1="106" x2="185.5" y2="362" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="185.5" y="376" font-size="9.2" fill="#64748b" text-anchor="middle">-40千</text>
+  <line x1="280.5" y1="106" x2="280.5" y2="362" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="280.5" y="376" font-size="9.2" fill="#64748b" text-anchor="middle">-20千</text>
+  <line x1="375.5" y1="106" x2="375.5" y2="362" stroke="#334155" stroke-width="1.4"/>
+  <text x="375.5" y="376" font-size="9.2" fill="#64748b" text-anchor="middle">0</text>
+  <line x1="423.0" y1="106" x2="423.0" y2="362" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="423.0" y="376" font-size="9.2" fill="#64748b" text-anchor="middle">+10千</text>
+  <text x="335" y="393" font-size="9.5" fill="#64748b" text-anchor="middle">推定 ATT（円/人・年）</text>
+  <text x="170" y="133.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">地方債発行額｜組合</text>
+  <rect x="375.5" y="115.0" width="4.5" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="384.0" y="125.3" font-size="8.5" font-weight="500" fill="#0f172a" text-anchor="start">+941 (p=0.744)</text>
+  <rect x="370.4" y="131.0" width="5.1" height="13.5" rx="2" fill="#0284c7"/>
+  <text x="366.4" y="141.3" font-size="8.5" font-weight="500" fill="#334155" text-anchor="end">-1,070 (p=0.767)</text>
+  <text x="170" y="173.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">地方債発行額｜単独</text>
+  <rect x="298.3" y="155.5" width="77.2" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="294.3" y="165.8" font-size="8.5" font-weight="700" fill="#334155" text-anchor="end">-16,253 (p=0.005)*</text>
+  <rect x="236.1" y="171.5" width="139.4" height="13.5" rx="2" fill="url(#hatch_solo)" stroke="#881337" stroke-width="0.9"/>
+  <text x="380.5" y="181.8" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="start">-29,349 (p&lt;.001)*</text>
+  <line x1="28" y1="190.0" x2="496" y2="190.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="170" y="214.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">普通建設事業費｜組合</text>
+  <rect x="360.6" y="196.0" width="14.9" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="356.6" y="206.3" font-size="8.5" font-weight="500" fill="#334155" text-anchor="end">-3,141 (p=0.739)</text>
+  <rect x="254.2" y="212.0" width="121.3" height="13.5" rx="2" fill="#0284c7"/>
+  <text x="380.5" y="222.3" font-size="8.5" font-weight="500" fill="#334155" text-anchor="start">-25,530 (p=0.069)</text>
+  <text x="170" y="254.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">普通建設事業費｜単独</text>
+  <rect x="236.7" y="236.5" width="138.8" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="380.5" y="246.8" font-size="8.5" font-weight="500" fill="#334155" text-anchor="start">-29,212 (p=0.074)</text>
+  <rect x="217.1" y="252.5" width="158.4" height="13.5" rx="2" fill="url(#hatch_solo)" stroke="#881337" stroke-width="0.9"/>
+  <text x="380.5" y="262.8" font-size="8.5" font-weight="700" fill="#be123c" text-anchor="start">-33,351 (p=0.046)*</text>
+  <line x1="28" y1="271.0" x2="496" y2="271.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="170" y="295.0" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">積立金実額(1%Win)｜組合</text>
+  <rect x="375.5" y="277.0" width="40.5" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="420.0" y="287.3" font-size="8.5" font-weight="500" fill="#0f172a" text-anchor="start">+8,527 (p=0.503)</text>
+  <rect x="206.5" y="293.0" width="169.0" height="13.5" rx="2" fill="#0284c7"/>
+  <text x="380.5" y="303.3" font-size="8.5" font-weight="500" fill="#334155" text-anchor="start">-35,581 (p=0.198)</text>
+  <text x="170" y="335.5" font-size="9.8" font-weight="600" fill="#1e293b" text-anchor="end">積立金実額(1%Win)｜単独</text>
+  <rect x="366.1" y="317.5" width="9.4" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="362.1" y="327.8" font-size="8.5" font-weight="500" fill="#334155" text-anchor="end">-1,986 (p=0.925)</text>
+  <rect x="289.3" y="333.5" width="86.2" height="13.5" rx="2" fill="url(#hatch_solo)" stroke="#881337" stroke-width="0.9"/>
+  <text x="285.3" y="343.8" font-size="8.5" font-weight="500" fill="#334155" text-anchor="end">-18,157 (p=0.523)</text>
+  <text x="534" y="102" font-size="10.6" font-weight="700" fill="#1e293b">積立金現在高（対数 %）</text>
+  <line x1="682.8" y1="108" x2="682.8" y2="210" stroke="#334155" stroke-width="1.3"/>
+  <text x="682.8" y="222" font-size="8.8" fill="#64748b" text-anchor="middle">+0%</text>
+  <line x1="749.8" y1="108" x2="749.8" y2="210" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="749.8" y="222" font-size="8.8" fill="#64748b" text-anchor="middle">+10%</text>
+  <text x="648" y="137.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">組合加入 (n=65)</text>
+  <rect x="682.8" y="119.0" width="78.6" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="765.4" y="129.3" font-size="8.5" font-weight="700" fill="#334155">+11.73% (p=0.007)*</text>
+  <rect x="682.8" y="135.0" width="29.9" height="13.5" rx="2" fill="#0284c7"/>
+  <text x="716.7" y="145.3" font-size="8.5" font-weight="500" fill="#334155">+4.47% (p=0.625)</text>
+  <text x="648" y="181.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">単独処理 (n=37)</text>
+  <rect x="682.8" y="163.0" width="38.6" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="725.4" y="173.3" font-size="8.5" font-weight="500" fill="#334155">+5.77% (p=0.348)</text>
+  <rect x="682.8" y="179.0" width="45.0" height="13.5" rx="2" fill="url(#hatch_solo)" stroke="#881337" stroke-width="0.9"/>
+  <text x="731.8" y="189.3" font-size="8.5" font-weight="500" fill="#334155">+6.72% (p=0.290)</text>
+  <line x1="534" y1="236" x2="886" y2="236" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="534" y="254" font-size="10.6" font-weight="700" fill="#1e293b">普通会計・補助費等（1%Win, 円/人）</text>
+  <line x1="694.0" y1="262" x2="694.0" y2="362" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="694.0" y="376" font-size="8.8" fill="#64748b" text-anchor="middle">-10千</text>
+  <line x1="789.0" y1="262" x2="789.0" y2="362" stroke="#334155" stroke-width="1.3"/>
+  <text x="789.0" y="376" font-size="8.8" fill="#64748b" text-anchor="middle">0</text>
+  <line x1="836.5" y1="262" x2="836.5" y2="362" stroke="#eef2f7" stroke-width="1.0"/>
+  <text x="836.5" y="376" font-size="8.8" fill="#64748b" text-anchor="middle">+5千</text>
+  <text x="648" y="289.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">組合加入 (n=65)</text>
+  <rect x="789.0" y="271.0" width="15.8" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="808.8" y="281.3" font-size="8.4" font-weight="500" fill="#334155" text-anchor="start">+1,665 (p=0.642)</text>
+  <rect x="789.0" y="287.0" width="19.1" height="13.5" rx="2" fill="#0284c7"/>
+  <text x="812.1" y="297.3" font-size="8.4" font-weight="500" fill="#334155" text-anchor="start">+2,013 (p=0.570)</text>
+  <text x="648" y="333.0" font-size="9.6" font-weight="600" fill="#1e293b" text-anchor="end">単独処理 (n=37)</text>
+  <rect x="744.4" y="315.0" width="44.6" height="13.5" rx="2" fill="#94a3b8"/>
+  <text x="794.0" y="325.3" font-size="8.4" font-weight="500" fill="#334155" text-anchor="start">-4,692 (p=0.252)</text>
+  <rect x="687.0" y="331.0" width="102.0" height="13.5" rx="2" fill="url(#hatch_solo)" stroke="#881337" stroke-width="0.9"/>
+  <text x="794.0" y="341.3" font-size="8.4" font-weight="700" fill="#be123c" text-anchor="start">-10,737 (p=0.015)*</text>
+  <text x="710" y="393" font-size="9.0" fill="#64748b" text-anchor="middle">* は県クラスター SE で p &lt; 0.05（注：単独補助費等は事前トレンド違反）</text>
+</svg>

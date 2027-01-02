@@ -1,5 +1,14 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { TagId } from '../data/tags';
+import {
+  formatDateJst,
+  formatDateTimeJst,
+  getJstYear,
+  isEntryPublished,
+  isScheduled,
+} from './publish';
+
+export { formatDateTimeJst, isScheduled };
 
 export type PostEntry = CollectionEntry<'posts'>;
 
@@ -21,9 +30,10 @@ export interface PostYearGroup {
 }
 
 export async function getPublishedPosts(): Promise<PostEntry[]> {
+  const now = new Date();
   const entries = await getCollection('posts', ({ data }) => {
     if (import.meta.env.PROD) {
-      return !data.draft;
+      return isEntryPublished(data, now);
     }
     return true;
   });
@@ -44,7 +54,7 @@ export function groupItemsByYear(items: ArchiveItem[]): ArchiveYearGroup[] {
   const groups = new Map<number, ArchiveItem[]>();
 
   for (const item of items) {
-    const year = item.publishedAt.getUTCFullYear();
+    const year = getJstYear(item.publishedAt);
     const list = groups.get(year);
     if (list) {
       list.push(item);
@@ -62,7 +72,7 @@ export function groupPostsByYear(posts: PostEntry[]): PostYearGroup[] {
   const groups = new Map<number, PostEntry[]>();
 
   for (const post of posts) {
-    const year = post.data.publishedAt.getUTCFullYear();
+    const year = getJstYear(post.data.publishedAt);
     const list = groups.get(year);
     if (list) {
       list.push(post);
@@ -119,14 +129,10 @@ export function extractExcerpt(body: string | undefined, maxLength = 140): strin
 }
 
 /**
- * frontmatter の YYYY-MM-DD は UTC 00:00 として解釈されるため、
- * タイムゾーンによる日付ずれを防ぐ目的で UTC 基準で整形する。
+ * 表示用の日付は JST (+09:00) 基準で YYYY-MM-DD に整形する。
  */
 export function formatDate(date: Date): string {
-  const y = date.getUTCFullYear();
-  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(date.getUTCDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  return formatDateJst(date);
 }
 
 export function formatIsoDate(date: Date): string {

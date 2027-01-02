@@ -1,12 +1,14 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { TagId } from '../data/tags';
+import { isEntryPublished } from './publish';
 
 export type TilEntry = CollectionEntry<'til'>;
 
 export async function getPublishedTils(): Promise<TilEntry[]> {
+  const now = new Date();
   const entries = await getCollection('til', ({ data }) => {
     if (import.meta.env.PROD) {
-      return !data.draft;
+      return isEntryPublished(data, now);
     }
     return true;
   });

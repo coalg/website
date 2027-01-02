@@ -17,6 +17,7 @@ Astro 製の静的ブログサイトです。
 - **埋め込み**: 単独行の YouTube URL を軽量ファサード化、その他の単独行 URL をビルド時リンクカード化（失敗時は通常リンクにフォールバック）。
 - **枠囲みボックス**: 枠の上辺にタイトルラベルが乗るデザインで、`:::box[タイトル]` などのコンテナ記法（`.md` / `.mdx` 両対応）と MDX 用 `<Box>` コンポーネントを提供。
 - **配信物**: 記事タイトル入り OGP 画像のビルド時自動生成（`/og-default.png`・`/og/**/*.png`）、Atom 1.0 フィード（`/atom.xml`）、サイトマップ、404 ページ、About ページ。
+- **予約投稿**: `publishedAt` に未来の日時（`YYYY-MM-DD` は JST `00:00`、`YYYY-MM-DDTHH:MM:SS+09:00` 等の時刻付き ISO 形式も可）を指定すると、本番ビルドでは自動で非表示になり、`npm run dev` では「予約」バッジ付きで確認できます。`.github/workflows/scheduled-publish.yml` により、公開時刻を迎えた未反映記事があるときだけ Cloudflare Pages の Deploy Hook を呼び出します。
 
 ## コマンド
 
@@ -71,3 +72,5 @@ Git リポジトリと Cloudflare Pages を連携し、以下を設定します�
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
 - **Node.js version**: `26`（`.node-version` に指定済み）
+
+予約投稿の自動公開を有効にする場合は、Cloudflare Pages の「Settings → Builds & deployments → Deploy hooks」でフック URL を作成し、GitHub リポジトリの `Settings → Secrets and variables → Actions` に `CLOUDFLARE_DEPLOY_HOOK` として登録してください。

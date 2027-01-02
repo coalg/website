@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getAllSeries, type SeriesInfo } from '../../../data/series';
-import { formatDate, formatIsoDate } from '../../../lib/posts';
+import { formatDate, formatIsoDate, isScheduled } from '../../../lib/posts';
 import { getEpisodeUrl, getPublishedSeriesEpisodes } from '../../../lib/series';
 
 export async function getStaticPaths() {
@@ -41,6 +41,9 @@ const episodes = await getPublishedSeriesEpisodes(series.id);
             <a class="post-list-link" href={getEpisodeUrl(ep)}>
               {ep.data.title}
               {ep.data.draft && <span class="draft-badge">下書き</span>}
+              {!ep.data.draft && isScheduled(ep.data.publishedAt) && (
+                <span class="scheduled-badge">予約</span>
+              )}
             </a>
             <time class="post-list-date" datetime={formatIsoDate(ep.data.publishedAt)}>
               {formatDate(ep.data.publishedAt)}
